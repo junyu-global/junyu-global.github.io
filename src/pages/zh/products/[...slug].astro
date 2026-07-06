@@ -1,0 +1,149 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import SpecTable from '../../../components/SpecTable.astro';
+import { getCategoryLabels } from '../../../content.config';
+import { inLang, baseSlug } from '../../../i18n/content';
+import { useTranslations } from '../../../i18n/ui';
+
+export const getStaticPaths = (async () => {
+  const products = await getCollection('products', inLang('zh'));
+  return products.map((product) => ({
+    params: { slug: baseSlug(product.id) },
+    props: { product },
+  }));
+}) satisfies GetStaticPaths;
+
+const lang = 'zh';
+const t = useTranslations(lang);
+const labels = getCategoryLabels(lang);
+const { product } = Astro.props;
+const { data, id } = product;
+const slug = baseSlug(id);
+const { Content } = await render(product);
+---
+
+<BaseLayout
+  lang={lang}
+  title={data.seo?.title ?? data.title}
+  description={data.seo?.description ?? data.summary}
+  image={data.image}
+  type="article"
+>
+  <Section size="sm" tone="light">
+    <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="/zh/products" class="hover:text-brand-600">{t('product.breadcrumb')}</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-700">{labels[data.category]}</span>
+    </nav>
+  </Section>
+
+  <Section size="md">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <!-- Media -->
+      <div>
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+          {data.image && <img src={data.image} alt={data.title} class="w-full object-cover" />}
+        </div>
+        {
+          data.gallery && data.gallery.length > 0 && (
+            <div class="mt-4 grid grid-cols-4 gap-3">
+              {data.gallery.map((src) => (
+                <img src={src} alt="" class="aspect-square w-full rounded-md border border-slate-200 object-cover" />
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Summary + CTA -->
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">{data.title}</h1>
+        <p class="mt-4 text-lg leading-relaxed text-slate-600">{data.summary}</p>
+
+        {
+          data.jointTypes && data.jointTypes.length > 0 && (
+            <div class="mt-6">
+              <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+                {t('product.jointTypes')}
+              </h2>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {data.jointTypes.map((jt) => (
+                  <li class="rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
+                    {jt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={`/zh/contact?product=${slug}`}
+            class="rounded-md bg-accent px-5 py-2.5 font-semibold text-white hover:bg-accent-dark"
+          >
+            {t('product.requestForThis')}
+          </a>
+          <a
+            href="/zh/products"
+            class="rounded-md border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:border-brand-500 hover:text-brand-600"
+          >
+            {t('product.allProducts')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section size="md" tone="light">
+    <div class="grid gap-10 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-bold text-slate-900">{t('product.specifications')}</h2>
+        <div class="mt-6">
+          <SpecTable product={data} lang={lang} />
+        </div>
+
+        <div class="prose prose-slate mt-10 max-w-none prose-a:text-brand-600 prose-headings:text-slate-900">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="space-y-8">
+        {
+          data.applications && data.applications.length > 0 && (
+            <div>
+              <h3 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+                {t('product.applications')}
+              </h3>
+              <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                {data.applications.map((a) => (
+                  <li class="flex gap-2">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          data.standards && data.standards.length > 0 && (
+            <div>
+              <h3 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+                {t('product.standards')}
+              </h3>
+              <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                {data.standards.map((std) => (
+                  <li>{std}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>

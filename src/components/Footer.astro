@@ -1,6 +1,18 @@
 ---
-import { company, contact, nav } from '../data/company';
+import { company, contact } from '../data/company';
+import { getNav, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const nav = getNav(lang);
 const year = new Date().getFullYear();
+
+const displayName = lang === 'zh' ? company.nameZh : company.name;
+const displayCity = lang === 'zh' ? '中国广东佛山' : company.city;
+const contactName = lang === 'zh' ? contact.contactNameZh : contact.contactName;
 ---
 
 <footer class="border-t border-slate-800 bg-slate-900 text-slate-300">
@@ -18,13 +30,13 @@ const year = new Date().getFullYear();
             decoding="async"
           />
         </div>
-        <p class="mt-4 text-sm leading-relaxed text-slate-400">{company.name}</p>
-        <p class="mt-2 text-sm text-slate-500">Since {company.founded} · {company.city}</p>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400">{displayName}</p>
+        <p class="mt-2 text-sm text-slate-500">{t('footer.since')} {company.founded} · {displayCity}</p>
       </div>
 
       <!-- Nav -->
       <div>
-        <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Explore</h2>
+        <h2 class="text-sm font-semibold tracking-wide text-white uppercase">{t('footer.explore')}</h2>
         <ul class="mt-4 space-y-2">
           {
             nav.map((item) => (
@@ -40,29 +52,29 @@ const year = new Date().getFullYear();
 
       <!-- Contact -->
       <div>
-        <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Contact</h2>
+        <h2 class="text-sm font-semibold tracking-wide text-white uppercase">{t('footer.contact')}</h2>
         <ul class="mt-4 space-y-2 text-sm text-slate-400">
-          <li>{contact.contactName}</li>
+          <li>{contactName}</li>
           <li>
             <a href={`tel:${contact.tel.replace(/[^+\d]/g, '')}`} class="hover:text-brand-400">
-              Tel: {contact.tel}
+              {t('form.telephone')}: {contact.tel}
             </a>
           </li>
           <li>
             <a href={`tel:${contact.mobile.replace(/[^+\d]/g, '')}`} class="hover:text-brand-400">
-              Mobile: {contact.mobile}
+              {t('form.mobile')}: {contact.mobile}
             </a>
           </li>
           <li>
             <a href={`mailto:${contact.email}`} class="hover:text-brand-400">{contact.email}</a>
           </li>
-          <li class="text-slate-500">{contact.address}</li>
+          <li class="text-slate-500">{lang === 'zh' ? contact.addressZh : contact.address}</li>
         </ul>
       </div>
     </div>
 
     <div class="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-500">
-      © {year} {company.name}. All rights reserved.
+      © {year} {displayName}. {t('footer.rights')}
     </div>
   </div>
 </footer>

@@ -5,11 +5,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import { CATEGORY_LABELS } from '../../content.config';
+import { inLang, baseSlug } from '../../i18n/content';
 
 export const getStaticPaths = (async () => {
-  const products = await getCollection('products', ({ data }) => !data.draft);
+  const products = await getCollection('products', inLang('en'));
   return products.map((product) => ({
-    params: { slug: product.id },
+    params: { slug: baseSlug(product.id) },
     props: { product },
   }));
 }) satisfies GetStaticPaths;

@@ -1,29 +1,32 @@
 ---
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+
 interface Props {
   heading?: string;
   text?: string;
+  lang?: Lang;
 }
-const {
-  heading = 'Need a quote for your project?',
-  text = 'Send your specifications and quantities — our export team will reply with pricing and lead times.',
-} = Astro.props;
+const { heading, text, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const contactHref = localizePath('/contact', lang);
+const productsHref = localizePath('/products', lang);
 ---
 
 <div class="rounded-2xl bg-slate-900 px-6 py-12 text-center sm:px-12">
-  <h2 class="text-2xl font-bold text-white sm:text-3xl">{heading}</h2>
-  <p class="mx-auto mt-3 max-w-2xl text-slate-300">{text}</p>
+  <h2 class="text-2xl font-bold text-white sm:text-3xl">{heading ?? t('cta.defaultHeading')}</h2>
+  <p class="mx-auto mt-3 max-w-2xl text-slate-300">{text ?? t('cta.defaultText')}</p>
   <div class="mt-8 flex flex-wrap justify-center gap-3">
     <a
-      href="/contact"
+      href={contactHref}
       class="rounded-md bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark"
     >
-      Request a Quote
+      {t('cta.requestQuote')}
     </a>
     <a
-      href="/products"
+      href={productsHref}
       class="rounded-md border border-slate-600 px-6 py-3 font-semibold text-slate-200 hover:border-brand-400 hover:text-brand-300"
     >
-      Browse products
+      {t('cta.browseProducts')}
     </a>
   </div>
 </div>

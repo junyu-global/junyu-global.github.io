@@ -1,11 +1,14 @@
 ---
-import { stats } from '../data/company';
+import { getStats } from '../data/company';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   /** Visual tone — defaults to the brand-green band. */
   tone?: 'brand' | 'dark';
+  lang?: Lang;
 }
-const { tone = 'brand' } = Astro.props;
+const { tone = 'brand', lang = 'en' } = Astro.props;
+const stats = getStats(lang);
 const labelColor = tone === 'brand' ? 'text-brand-100' : 'text-slate-400';
 const noteColor = tone === 'brand' ? 'text-brand-200' : 'text-slate-500';
 ---

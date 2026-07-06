@@ -27,17 +27,40 @@ export interface RFQResult {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+type RFQLang = 'en' | 'zh';
+
+const MESSAGES: Record<RFQLang, Record<'name' | 'company' | 'email' | 'emailInvalid' | 'message', string>> = {
+  en: {
+    name: 'Please enter your name.',
+    company: 'Please enter your company.',
+    email: 'Please enter your email.',
+    emailInvalid: 'Please enter a valid email address.',
+    message: 'Please tell us what you need.',
+  },
+  zh: {
+    name: '请填写您的姓名。',
+    company: '请填写您的公司名称。',
+    email: '请填写您的邮箱。',
+    emailInvalid: '请填写有效的邮箱地址。',
+    message: '请告诉我们您的需求。',
+  },
+};
+
 /** Shared field validation — reused by the form before calling submit. */
-export function validateRFQ(data: Partial<RFQData>): Partial<Record<keyof RFQData, string>> {
+export function validateRFQ(
+  data: Partial<RFQData>,
+  lang: RFQLang = 'en'
+): Partial<Record<keyof RFQData, string>> {
+  const m = MESSAGES[lang] ?? MESSAGES.en;
   const errors: Partial<Record<keyof RFQData, string>> = {};
-  if (!data.name?.trim()) errors.name = 'Please enter your name.';
-  if (!data.company?.trim()) errors.company = 'Please enter your company.';
+  if (!data.name?.trim()) errors.name = m.name;
+  if (!data.company?.trim()) errors.company = m.company;
   if (!data.email?.trim()) {
-    errors.email = 'Please enter your email.';
+    errors.email = m.email;
   } else if (!EMAIL_RE.test(data.email.trim())) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email = m.emailInvalid;
   }
-  if (!data.message?.trim()) errors.message = 'Please tell us what you need.';
+  if (!data.message?.trim()) errors.message = m.message;
   return errors;
 }
 

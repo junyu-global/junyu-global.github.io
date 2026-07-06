@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import CaseCard from '../../components/CaseCard.astro';
+import { inLang } from '../../i18n/content';
 
-const all = await getCollection('cases', ({ data }) => !data.draft);
+const all = await getCollection('cases', inLang('en'));
 
 // Sort by `order`, then newest first. International cases are surfaced in their own section.
 const sortFn = (a: (typeof all)[number], b: (typeof all)[number]) => {

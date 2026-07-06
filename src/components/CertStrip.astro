@@ -1,5 +1,12 @@
 ---
-import { certifications } from '../data/company';
+import { getCertifications } from '../data/company';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const certifications = getCertifications(lang);
 ---
 
 <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

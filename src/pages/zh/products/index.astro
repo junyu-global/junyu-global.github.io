@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { PRODUCT_CATEGORIES, getCategoryLabels } from '../../../content.config';
+import { inLang } from '../../../i18n/content';
+
+const lang = 'zh';
+const labels = getCategoryLabels(lang);
+
+const products = (await getCollection('products', inLang('zh'))).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const grouped = PRODUCT_CATEGORIES.map((category) => ({
+  category,
+  label: labels[category],
+  items: products.filter((p) => p.data.category === category),
+})).filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  lang={lang}
+  title="产品"
+  description="骏宇提供声测管（CSL）、钢筋连接套筒、注浆管与冷却管、预应力波纹管等多种桩基工程管材。"
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">产品目录</p>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">桩基工程管材</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+      从用于基桩完整性检测的声测管，到钢筋连接套筒与注浆管——全部自有生产，
+      产能可供应全球项目。
+    </p>
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="产品分类">
+      {
+        grouped.map((group) => (
+          <a
+            href={`#${group.category}`}
+            class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-500 hover:text-brand-600"
+          >
+            {group.label}
+          </a>
+        ))
+      }
+    </nav>
+  </Section>
+
+  <Section size="md">
+    <div class="space-y-16">
+      {
+        grouped.map((group) => (
+          <div id={group.category} class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-900">{group.label}</h2>
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((product) => (
+                <ProductCard product={product} lang={lang} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

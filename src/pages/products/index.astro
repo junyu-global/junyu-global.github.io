@@ -4,8 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { PRODUCT_CATEGORIES, CATEGORY_LABELS } from '../../content.config';
+import { inLang } from '../../i18n/content';
 
-const products = (await getCollection('products', ({ data }) => !data.draft)).sort(
+const products = (await getCollection('products', inLang('en'))).sort(
   (a, b) => a.data.order - b.data.order
 );
 

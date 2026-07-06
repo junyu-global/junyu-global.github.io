@@ -8,13 +8,14 @@ import StatsBand from '../components/StatsBand.astro';
 import CertStrip from '../components/CertStrip.astro';
 import CTABanner from '../components/CTABanner.astro';
 import { company } from '../data/company';
+import { inLang } from '../i18n/content';
 
-const products = await getCollection('products', ({ data }) => !data.draft);
+const products = await getCollection('products', inLang('en'));
 const featuredProducts = products
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 
-const cases = await getCollection('cases', ({ data }) => !data.draft);
+const cases = await getCollection('cases', inLang('en'));
 const featuredCases = cases
   .filter((c) => c.data.region === 'international' || c.data.featured)
   .sort((a, b) => a.data.order - b.data.order)

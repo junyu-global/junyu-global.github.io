@@ -25,6 +25,14 @@ export const stats: { value: string; label: string; note?: string }[] = [
   { value: 'RMB 20M', label: 'Registered capital', note: 'Fixed assets RMB 20M+' },
 ];
 
+/** Chinese labels for the stats band (values are language-neutral numbers). */
+export const statsZh: { value: string; label: string; note?: string }[] = [
+  { value: '2008', label: '成立年份', note: '广东佛山' },
+  { value: '2,000,000 米', label: '声测管月产能', note: '生产能力' },
+  { value: '1,000,000 件', label: '钢筋套筒月产能', note: '生产能力' },
+  { value: '2000 万元', label: '注册资本', note: '固定资产 2000 万元+' },
+];
+
 /** Certifications & quality credentials. Add honors here as they are verified. */
 export const certifications: { name: string; detail?: string }[] = [
   {
@@ -33,6 +41,19 @@ export const certifications: { name: string; detail?: string }[] = [
   },
   // TODO: add further honors/standards once verified — do not invent.
 ];
+
+/** Chinese labels for certifications (certificate numbers are language-neutral). */
+export const certificationsZh: { name: string; detail?: string }[] = [
+  {
+    name: 'ISO 质量管理体系认证',
+    detail: '证书编号 04924Q01736R0S',
+  },
+];
+
+/** Locale-aware getters for the stats band and cert strip. */
+export const getStats = (lang: 'en' | 'zh') => (lang === 'zh' ? statsZh : stats);
+export const getCertifications = (lang: 'en' | 'zh') =>
+  lang === 'zh' ? certificationsZh : certifications;
 
 /**
  * Contact details — verified from the reference site (junyu.md §10).
@@ -50,6 +71,7 @@ export const contact = {
   address:
     '~400 m northwest of Mahong Market, Pingsheng Industrial Zone, ' +
     'Nanhai District, Foshan, Guangdong, China',
+  addressZh: '中国广东省佛山市南海区平胜工业区（麻鸿市场西北约 400 米）',
   // TODO Phase 2: replace with the purchased English domain + dedicated sales@ inbox.
   domain: 'junyu-export.example.com',
 } as const;

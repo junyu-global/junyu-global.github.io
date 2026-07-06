@@ -1,5 +1,6 @@
 ---
 import { company } from '../data/company';
+import { switchLocalePath, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -8,18 +9,25 @@ interface Props {
   image?: string;
   /** Override the page type for Open Graph. */
   type?: 'website' | 'article';
+  lang?: Lang;
 }
 
-const {
-  title,
-  description = 'Sonic logging tubes (CSL tubes), rebar couplers and pile-foundation pipe products from Junyu — a Foshan-based manufacturer supplying EPC contractors and distributors worldwide.',
-  image = '/og-default.svg',
-  type = 'website',
-} = Astro.props;
+const DEFAULT_DESC: Record<Lang, string> = {
+  en: 'Sonic logging tubes (CSL tubes), rebar couplers and pile-foundation pipe products from Junyu — a Foshan-based manufacturer supplying EPC contractors and distributors worldwide.',
+  zh: '骏宇建材专业生产声测管（CSL 管）、钢筋连接套筒及桩基工程管材——位于中国佛山的生产厂家，供应全球 EPC 承包商与经销商。',
+};
 
+const { title, description, image = '/og-default.svg', type = 'website', lang = 'en' } = Astro.props;
+
+const desc = description ?? DEFAULT_DESC[lang];
 const pageTitle = title ? `${title} | ${company.shortName}` : `${company.shortName} — ${company.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
+
+// hreflang alternates pointing at the same page in each locale.
+const enUrl = new URL(switchLocalePath(Astro.url.pathname, 'en'), Astro.site).href;
+const zhUrl = new URL(switchLocalePath(Astro.url.pathname, 'zh'), Astro.site).href;
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
 ---
 
 <meta charset="utf-8" />
@@ -28,13 +36,19 @@ const ogImage = new URL(image, Astro.site).href;
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
 <title>{pageTitle}</title>
-<meta name="description" content={description} />
+<meta name="description" content={description ?? desc} />
 <link rel="canonical" href={canonical} />
+
+<!-- Language alternates -->
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+<link rel="alternate" hreflang="x-default" href={enUrl} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
+<meta property="og:locale" content={ogLocale} />
 <meta property="og:title" content={pageTitle} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={desc} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:site_name" content={company.name} />
@@ -42,5 +56,5 @@ const ogImage = new URL(image, Astro.site).href;
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:description" content={desc} />
 <meta name="twitter:image" content={ogImage} />

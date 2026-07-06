@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import StatsBand from '../../components/StatsBand.astro';
+import CertStrip from '../../components/CertStrip.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { company } from '../../data/company';
+
+const lang = 'zh';
+const yearsInBusiness = new Date().getFullYear() - company.founded;
+
+const timeline = [
+  { year: '2008', title: '公司成立', text: `骏宇成立于中国广东佛山。` },
+  { year: '—', title: 'ISO 质量体系', text: '质量管理体系通过认证（证书编号 04924Q01736R0S）。' },
+  { year: '—', title: '产能扩大', text: '声测管月产能达约 200 万米，钢筋连接套筒月产能达约 100 万件。' },
+  { year: '至今', title: '持续拓展出口', text: '在供应国内的同时，不断拓展海外市场。' },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title="关于我们"
+  description={`${company.nameZh}——位于中国佛山、自 ${company.founded} 年起专业生产声测管与钢筋连接套筒的厂家。`}
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">关于我们</p>
+    <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900">{company.nameZh}</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
+      国内规模较大的声测管生产厂家之一，集研发、生产、销售于一体——为全国基础设施与
+      土木工程项目供货，并日益走向出口。
+    </p>
+    <p class="mt-2 text-sm text-slate-500">{company.name}</p>
+  </Section>
+
+  <!-- Profile + equipment -->
+  <Section size="md">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">我们是谁</h2>
+        <div class="mt-4 space-y-4 leading-relaxed text-slate-600">
+          <p>
+            骏宇成立于 {company.founded} 年，位于中国广东佛山，是一家专业生产声测管（CSL 管）
+            与钢筋连接套筒、服务于桩基与土木工程项目的厂家。拥有超过 {yearsInBusiness} 年生产经验，
+            研发、制造与销售均由公司自主完成。
+          </p>
+          <p>
+            注册资本 2000 万元，固定资产超 2000 万元，生产基地规模可承接大批量、赶工期订单，
+            并有不断增长的产能专门面向出口客户。
+          </p>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">生产制造</h2>
+        <ul class="mt-4 space-y-3 text-slate-600">
+          {
+            [
+              '全产品线研发、生产、销售一体化',
+              '声测管产能约 200 万米/月',
+              '钢筋连接套筒产能约 100 万件/月',
+              '全国配送；提供出口物流支持',
+            ].map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-sm text-slate-400">
+          工厂与设备照片待补充（当前为占位）。
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Stats band -->
+  <Section size="md" tone="brand">
+    <h2 class="text-2xl font-bold text-white">数字实力</h2>
+    <div class="mt-8">
+      <StatsBand lang={lang} />
+    </div>
+  </Section>
+
+  <!-- Certifications -->
+  <Section size="md">
+    <h2 class="text-2xl font-bold text-slate-900">认证与品质</h2>
+    <p class="mt-2 max-w-2xl text-slate-600">
+      品质在通过认证的 ISO 质量管理体系下进行管理。
+    </p>
+    <div class="mt-8">
+      <CertStrip lang={lang} />
+    </div>
+  </Section>
+
+  <!-- Timeline -->
+  <Section size="md" tone="light">
+    <h2 class="text-2xl font-bold text-slate-900">我们的历程</h2>
+    <ol class="mt-8 space-y-8 border-l-2 border-brand-200 pl-6">
+      {
+        timeline.map((item) => (
+          <li class="relative">
+            <span class="absolute -left-[31px] top-1 h-4 w-4 rounded-full border-2 border-white bg-brand-600" />
+            <p class="text-sm font-semibold text-brand-600">{item.year}</p>
+            <h3 class="mt-1 text-lg font-semibold text-slate-900">{item.title}</h3>
+            <p class="mt-1 text-slate-600">{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section size="md">
+    <CTABanner lang={lang} />
+  </Section>
+</BaseLayout>

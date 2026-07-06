@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import { inLang } from '../../../i18n/content';
+
+const lang = 'zh';
+const all = await getCollection('cases', inLang('zh'));
+
+const sortFn = (a: (typeof all)[number], b: (typeof all)[number]) => {
+  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
+  return (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
+};
+
+const international = all.filter((c) => c.data.region === 'international').sort(sortFn);
+const domestic = all.filter((c) => c.data.region === 'domestic').sort(sortFn);
+---
+
+<BaseLayout
+  lang={lang}
+  title="工程案例"
+  description="采用骏宇声测管、钢筋连接套筒与注浆管的桩基工程项目——涵盖海外案例。"
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">工程案例</p>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">全球项目验证</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+      精选采用骏宇产品的桩基工程项目——从跨海大桥到地铁车辆段与高层建筑。
+    </p>
+  </Section>
+
+  {
+    international.length > 0 && (
+      <Section size="md">
+        <div class="flex items-center gap-3">
+          <h2 class="text-2xl font-bold text-slate-900">海外项目</h2>
+          <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+            出口
+          </span>
+        </div>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {international.map((caseStudy) => (
+            <CaseCard caseStudy={caseStudy} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  {
+    domestic.length > 0 && (
+      <Section size="md" tone="light">
+        <h2 class="text-2xl font-bold text-slate-900">国内项目</h2>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {domestic.map((caseStudy) => (
+            <CaseCard caseStudy={caseStudy} lang={lang} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+</BaseLayout>

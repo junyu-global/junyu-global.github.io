@@ -1,17 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { useTranslations, localizePath, type Lang } from '../i18n/ui';
+import { baseSlug } from '../i18n/content';
 
 interface Props {
   caseStudy: CollectionEntry<'cases'>;
+  lang?: Lang;
 }
 
-const { caseStudy } = Astro.props;
+const { caseStudy, lang = 'en' } = Astro.props;
 const { data, id } = caseStudy;
+const t = useTranslations(lang);
 const isIntl = data.region === 'international';
+const href = localizePath(`/cases/${baseSlug(id)}`, lang);
 ---
 
 <a
-  href={`/cases/${id}`}
+  href={href}
   class="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-shadow hover:shadow-lg"
 >
   <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
@@ -31,7 +36,7 @@ const isIntl = data.region === 'international';
         isIntl ? 'bg-accent text-white' : 'bg-white/90 text-slate-700'
       }`}
     >
-      {isIntl ? 'International' : 'Domestic'}
+      {isIntl ? t('card.international') : t('card.domestic')}
     </span>
   </div>
   <div class="flex flex-1 flex-col p-5">
@@ -45,7 +50,7 @@ const isIntl = data.region === 'international';
     </h3>
     <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{data.summary}</p>
     <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
-      Read case study
+      {t('card.readCase')}
       <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
       </svg>

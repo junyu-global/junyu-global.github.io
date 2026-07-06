@@ -1,15 +1,29 @@
 ---
-import { company, nav } from '../data/company';
+import { company } from '../data/company';
+import { getNav, useTranslations, switchLocalePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const nav = getNav(lang);
 
 const path = Astro.url.pathname;
+const homeHref = lang === 'zh' ? '/zh/' : '/';
+const contactHref = lang === 'zh' ? '/zh/contact' : '/contact';
 const isActive = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href);
+  href === homeHref ? path === href || path === homeHref.replace(/\/$/, '') : path.startsWith(href);
+
+// Language toggle targets (the same page in the other locale).
+const enHref = switchLocalePath(path, 'en');
+const zhHref = switchLocalePath(path, 'zh');
 ---
 
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-8">
-    <!-- Logo / wordmark -->
-    <a href="/" class="flex items-center" aria-label={`${company.name} home`}>
+    <!-- Logo -->
+    <a href={homeHref} class="flex items-center" aria-label={`${company.name} home`}>
       <img
         src="/images/junyu-logo.png"
         alt={`${company.name} logo`}
@@ -38,11 +52,32 @@ const isActive = (href: string) =>
     </nav>
 
     <div class="flex items-center gap-3">
+      <!-- Language toggle -->
+      <div class="flex items-center text-sm font-semibold" aria-label="Language">
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class={lang === 'en' ? 'text-brand-600' : 'text-slate-400 hover:text-slate-600'}
+        >
+          EN
+        </a>
+        <span class="mx-1.5 text-slate-300">|</span>
+        <a
+          href={zhHref}
+          hreflang="zh"
+          aria-current={lang === 'zh' ? 'true' : undefined}
+          class={lang === 'zh' ? 'text-brand-600' : 'text-slate-400 hover:text-slate-600'}
+        >
+          中
+        </a>
+      </div>
+
       <a
-        href="/contact"
+        href={contactHref}
         class="hidden rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-dark sm:inline-block"
       >
-        Request a Quote
+        {t('cta.requestQuote')}
       </a>
 
       <!-- Mobile menu toggle -->
@@ -84,10 +119,10 @@ const isActive = (href: string) =>
         ))
       }
       <a
-        href="/contact"
+        href={contactHref}
         class="mt-2 block rounded-md bg-accent px-3 py-2 text-center text-base font-semibold text-white hover:bg-accent-dark"
       >
-        Request a Quote
+        {t('cta.requestQuote')}
       </a>
     </div>
   </nav>

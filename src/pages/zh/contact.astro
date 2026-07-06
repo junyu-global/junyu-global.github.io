@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import RFQForm from '../../components/RFQForm.astro';
+import { company, contact } from '../../data/company';
+import { inLang } from '../../i18n/content';
+
+const lang = 'zh';
+const products = (await getCollection('products', inLang('zh'))).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const telHref = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title="联系与询价"
+  description={`向${company.nameZh}询价。发送声测管、钢筋连接套筒及桩基管材的规格、数量与目的地。`}
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">联系我们</p>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">获取报价</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+      告诉我们您的需求——规格、数量、目的地与交期——我们的外贸团队将回复价格与交货周期。
+    </p>
+  </Section>
+
+  <Section size="md">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <!-- Contact details -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-bold text-slate-900">联系方式</h2>
+        <dl class="mt-6 space-y-5 text-sm">
+          <div>
+            <dt class="font-medium text-slate-500">公司</dt>
+            <dd class="mt-1 text-slate-800">{company.nameZh}</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">联系人</dt>
+            <dd class="mt-1 text-slate-800">{contact.contactNameZh}</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">电话</dt>
+            <dd class="mt-1">
+              <a href={telHref(contact.tel)} class="text-brand-600 hover:text-brand-700">{contact.tel}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">手机 / WhatsApp</dt>
+            <dd class="mt-1">
+              <a href={telHref(contact.mobile)} class="text-brand-600 hover:text-brand-700">{contact.mobile}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">邮箱</dt>
+            <dd class="mt-1">
+              <a href={`mailto:${contact.email}`} class="text-brand-600 hover:text-brand-700">{contact.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">地址</dt>
+            <dd class="mt-1 text-slate-800">{contact.addressZh}</dd>
+          </div>
+        </dl>
+
+        <div class="mt-6 flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-400">
+          地图 — 占位
+        </div>
+      </div>
+
+      <!-- RFQ form -->
+      <div class="lg:col-span-3">
+        <h2 class="text-xl font-bold text-slate-900">发送您的需求</h2>
+        <p class="mt-1 text-sm text-slate-500">
+          标记 <span class="text-accent">*</span> 为必填项。
+        </p>
+        <div class="mt-6">
+          <RFQForm products={products} lang={lang} />
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

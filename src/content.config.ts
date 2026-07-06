@@ -28,6 +28,22 @@ export const CATEGORY_LABELS: Record<(typeof PRODUCT_CATEGORIES)[number], string
   'composite-pipe': 'Composite Pipes',
 };
 
+/** Chinese category labels (mirrors CATEGORY_LABELS). */
+export const CATEGORY_LABELS_ZH: Record<(typeof PRODUCT_CATEGORIES)[number], string> = {
+  'sonic-logging-tube': '声测管（CSL）',
+  'rebar-coupler': '钢筋连接套筒',
+  'grouting-pipe': '注浆管',
+  'cooling-pipe': '冷却管',
+  'perforated-grouting-pipe': '钢花管',
+  'corrugated-duct': '预应力波纹管',
+  'filter-pipe': '滤水管 / 井管',
+  'composite-pipe': '复合管',
+};
+
+/** Locale-aware category label lookup. */
+export const getCategoryLabels = (lang: 'en' | 'zh') =>
+  lang === 'zh' ? CATEGORY_LABELS_ZH : CATEGORY_LABELS;
+
 /** One row of a product's spec/SKU table — add rows over time without code changes. */
 const variantSchema = z.object({
   sku: z.string().optional(),
@@ -43,6 +59,8 @@ const products = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
   schema: z.object({
     title: z.string(),
+    // Content language. English files omit this; Chinese files set `lang: zh`.
+    lang: z.enum(['en', 'zh']).default('en'),
     category: z.enum(PRODUCT_CATEGORIES),
     summary: z.string(),
     order: z.number().default(0),
@@ -78,6 +96,8 @@ const cases = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
   schema: z.object({
     title: z.string(),
+    // Content language. English files omit this; Chinese files set `lang: zh`.
+    lang: z.enum(['en', 'zh']).default('en'),
     // Drives "feature international cases prominently" ordering.
     region: z.enum(['international', 'domestic']),
     country: z.string().optional(),
