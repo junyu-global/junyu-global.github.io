@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import CaseCard from '../../components/CaseCard.astro';
+
+const all = await getCollection('cases', ({ data }) => !data.draft);
+
+// Sort by `order`, then newest first. International cases are surfaced in their own section.
+const sortFn = (a: (typeof all)[number], b: (typeof all)[number]) => {
+  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
+  return (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
+};
+
+const international = all.filter((c) => c.data.region === 'international').sort(sortFn);
+const domestic = all.filter((c) => c.data.region === 'domestic').sort(sortFn);
+---
+
+<BaseLayout
+  title="Project Cases"
+  description="Pile-foundation projects supplied with Junyu sonic logging tubes, rebar couplers and grouting pipes — featuring international cases."
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">Project cases</p>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">Proven on projects worldwide</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+      A selection of foundation projects supplied with Junyu products — from cross-sea bridges to
+      metro depots and high-rise towers.
+    </p>
+  </Section>
+
+  {
+    international.length > 0 && (
+      <Section size="md">
+        <div class="flex items-center gap-3">
+          <h2 class="text-2xl font-bold text-slate-900">International projects</h2>
+          <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+            Export
+          </span>
+        </div>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {international.map((caseStudy) => (
+            <CaseCard caseStudy={caseStudy} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  {
+    domestic.length > 0 && (
+      <Section size="md" tone="light">
+        <h2 class="text-2xl font-bold text-slate-900">Domestic projects</h2>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {domestic.map((caseStudy) => (
+            <CaseCard caseStudy={caseStudy} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+</BaseLayout>

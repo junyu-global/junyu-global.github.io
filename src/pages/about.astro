@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import StatsBand from '../components/StatsBand.astro';
+import CertStrip from '../components/CertStrip.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { company } from '../data/company';
+
+const yearsInBusiness = new Date().getFullYear() - company.founded;
+
+// Company timeline. Only `2008` is a verified date; later milestones are undated
+// to avoid inventing years — add real dates as they are confirmed.
+const timeline = [
+  { year: '2008', title: 'Company founded', text: `${company.shortName} established in ${company.city}.` },
+  { year: '—', title: 'ISO quality system', text: 'Quality-management system certified (Cert. 04924Q01736R0S).' },
+  { year: '—', title: 'Capacity scaled up', text: 'Reached ~2,000,000 m/month of sonic logging tubes and ~1,000,000 pcs/month of rebar couplers.' },
+  { year: 'Today', title: 'Growing exports', text: 'Supplying nationwide and expanding into international markets.' },
+];
+---
+
+<BaseLayout
+  title="About"
+  description={`${company.name} — a Foshan-based manufacturer of sonic logging tubes and rebar couplers since ${company.founded}.`}
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">About us</p>
+    <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900">{company.name}</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">{company.positioning}</p>
+    <p class="mt-2 text-sm text-slate-500">{company.nameZh}</p>
+  </Section>
+
+  <!-- Profile + equipment -->
+  <Section size="md">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Who we are</h2>
+        <div class="mt-4 space-y-4 leading-relaxed text-slate-600">
+          <p>
+            Founded in {company.founded} in {company.city}, {company.shortName} is a manufacturer
+            specialising in sonic logging tubes (CSL tubes) and rebar couplers for pile-foundation
+            and civil-engineering projects. With over {yearsInBusiness} years of production
+            experience, we handle R&D, manufacturing and sales in-house.
+          </p>
+          <p>
+            A registered capital of RMB 20 million and fixed assets of over RMB 20 million back a
+            production base sized for high-volume, schedule-driven orders — with growing capacity
+            dedicated to export customers.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Manufacturing</h2>
+        <ul class="mt-4 space-y-3 text-slate-600">
+          {
+            [
+              'In-house R&D, production and sales across the full product range',
+              '~2,000,000 m/month sonic logging tube capacity',
+              '~1,000,000 pcs/month rebar coupler capacity',
+              'Nationwide delivery; export logistics support',
+            ].map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-sm text-slate-400">
+          Factory and equipment photos to be added (placeholders in v1).
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Stats band -->
+  <Section size="md" tone="brand">
+    <h2 class="text-2xl font-bold text-white">By the numbers</h2>
+    <div class="mt-8">
+      <StatsBand />
+    </div>
+  </Section>
+
+  <!-- Certifications -->
+  <Section size="md">
+    <h2 class="text-2xl font-bold text-slate-900">Certifications & quality</h2>
+    <p class="mt-2 max-w-2xl text-slate-600">
+      Quality is managed under a certified ISO quality-management system.
+    </p>
+    <div class="mt-8">
+      <CertStrip />
+    </div>
+  </Section>
+
+  <!-- Timeline -->
+  <Section size="md" tone="light">
+    <h2 class="text-2xl font-bold text-slate-900">Our story</h2>
+    <ol class="mt-8 space-y-8 border-l-2 border-brand-200 pl-6">
+      {
+        timeline.map((item) => (
+          <li class="relative">
+            <span class="absolute -left-[31px] top-1 h-4 w-4 rounded-full border-2 border-white bg-brand-600" />
+            <p class="text-sm font-semibold text-brand-600">{item.year}</p>
+            <h3 class="mt-1 text-lg font-semibold text-slate-900">{item.title}</h3>
+            <p class="mt-1 text-slate-600">{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section size="md">
+    <CTABanner />
+  </Section>
+</BaseLayout>

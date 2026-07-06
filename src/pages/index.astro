@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CaseCard from '../components/CaseCard.astro';
+import StatsBand from '../components/StatsBand.astro';
+import CertStrip from '../components/CertStrip.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { company } from '../data/company';
+
+const products = await getCollection('products', ({ data }) => !data.draft);
+const featuredProducts = products
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const cases = await getCollection('cases', ({ data }) => !data.draft);
+const featuredCases = cases
+  .filter((c) => c.data.region === 'international' || c.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const valueProps = [
+  {
+    title: 'Manufacturer, not a trader',
+    text: 'Full in-house R&D, production and sales — consistent quality and direct pricing.',
+  },
+  {
+    title: 'High-volume capacity',
+    text: '~2,000,000 m/month of sonic logging tubes and ~1,000,000 pcs/month of rebar couplers.',
+  },
+  {
+    title: 'ISO-certified quality',
+    text: 'Production managed under a certified ISO quality-management system.',
+  },
+  {
+    title: 'Built for export',
+    text: 'Specs, documentation and logistics support for overseas EPC and procurement teams.',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-slate-900">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-brand-900 opacity-95"></div>
+    <div class="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_top_right,_var(--color-brand-600),transparent_60%)] opacity-30"></div>
+    <div class="relative mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold tracking-wide text-brand-400 uppercase">
+          Since {company.founded} · Foshan, China
+        </p>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Sonic logging tubes & rebar couplers for foundations worldwide
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-300">
+          {company.shortName} manufactures CSL tubes, rebar couplers and pile-foundation pipe
+          products at scale — supplying EPC contractors, foundation-testing firms and distributors
+          across global markets.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/contact" class="rounded-md bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark">
+            Request a Quote
+          </a>
+          <a href="/products" class="rounded-md border border-slate-600 px-6 py-3 font-semibold text-slate-200 hover:border-brand-400 hover:text-brand-300">
+            View products
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value props -->
+  <Section size="md">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        valueProps.map((vp) => (
+          <div class="rounded-lg border border-slate-200 p-6">
+            <div class="flex h-10 w-10 items-center justify-center rounded-md bg-brand-50">
+              <svg class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">{vp.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{vp.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Featured products -->
+  {
+    featuredProducts.length > 0 && (
+      <Section size="md" tone="light">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-bold text-slate-900">Core products</h2>
+            <p class="mt-2 text-slate-600">Our most-requested product lines.</p>
+          </div>
+          <a href="/products" class="hidden shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:block">
+            All products →
+          </a>
+        </div>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProducts.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- Stats band -->
+  <Section size="md" tone="brand">
+    <StatsBand />
+  </Section>
+
+  <!-- Certifications -->
+  <Section size="md">
+    <h2 class="text-3xl font-bold text-slate-900">Trusted, certified quality</h2>
+    <p class="mt-2 max-w-2xl text-slate-600">
+      Quality is managed end-to-end under a certified ISO quality-management system.
+    </p>
+    <div class="mt-8">
+      <CertStrip />
+    </div>
+  </Section>
+
+  <!-- International cases teaser -->
+  {
+    featuredCases.length > 0 && (
+      <Section size="md" tone="light">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-bold text-slate-900">Proven on projects worldwide</h2>
+            <p class="mt-2 text-slate-600">Foundation projects supplied with Junyu products.</p>
+          </div>
+          <a href="/cases" class="hidden shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:block">
+            All cases →
+          </a>
+        </div>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredCases.map((caseStudy) => (
+            <CaseCard caseStudy={caseStudy} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- Closing CTA -->
+  <Section size="md">
+    <CTABanner />
+  </Section>
+</BaseLayout>

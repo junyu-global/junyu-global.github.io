@@ -1,0 +1,119 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+
+export const getStaticPaths = (async () => {
+  const cases = await getCollection('cases', ({ data }) => !data.draft);
+  return cases.map((caseStudy) => ({
+    params: { slug: caseStudy.id },
+    props: { caseStudy },
+  }));
+}) satisfies GetStaticPaths;
+
+const { caseStudy } = Astro.props;
+const { data } = caseStudy;
+const { Content } = await render(caseStudy);
+
+// Resolve productsUsed slugs to titles + links.
+const usedProducts = (
+  await Promise.all((data.productsUsed ?? []).map((slug) => getEntry('products', slug)))
+).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const meta = [
+  ['Region', data.region === 'international' ? 'International' : 'Domestic'],
+  ['Country', data.country],
+  ['Location', data.location],
+  ['Project type', data.projectType],
+  ['Year', data.date?.getFullYear().toString()],
+].filter((r): r is [string, string] => Boolean(r[1]));
+---
+
+<BaseLayout
+  title={data.seo?.title ?? data.title}
+  description={data.seo?.description ?? data.summary}
+  image={data.image}
+  type="article"
+>
+  <Section size="sm" tone="light">
+    <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="/cases" class="hover:text-brand-600">Cases</a>
+      <span class="mx-2">/</span>
+      <span class="text-slate-700">{data.title}</span>
+    </nav>
+  </Section>
+
+  <Section size="md">
+    <div class="grid gap-10 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <h1 class="text-3xl font-bold text-slate-900">{data.title}</h1>
+        <p class="mt-4 text-lg leading-relaxed text-slate-600">{data.summary}</p>
+
+        {
+          data.image && (
+            <img
+              src={data.image}
+              alt={data.title}
+              class="mt-8 w-full rounded-lg border border-slate-200 object-cover"
+            />
+          )
+        }
+
+        <div class="prose prose-slate mt-10 max-w-none prose-a:text-brand-600 prose-headings:text-slate-900">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="space-y-8">
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-5">
+          <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+            Project details
+          </h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            {
+              meta.map(([label, value]) => (
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-500">{label}</dt>
+                  <dd class="text-right font-medium text-slate-800">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        {
+          usedProducts.length > 0 && (
+            <div>
+              <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+                Products used
+              </h2>
+              <ul class="mt-3 space-y-2">
+                {usedProducts.map((p) => (
+                  <li>
+                    <a
+                      href={`/products/${p.id}`}
+                      class="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+                    >
+                      {p.data.title}
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <a
+          href="/contact"
+          class="block rounded-md bg-accent px-5 py-2.5 text-center font-semibold text-white hover:bg-accent-dark"
+        >
+          Start your enquiry
+        </a>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>

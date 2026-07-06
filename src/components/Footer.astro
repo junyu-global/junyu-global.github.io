@@ -1,0 +1,68 @@
+---
+import { company, contact, nav } from '../data/company';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-800 bg-slate-900 text-slate-300">
+  <div class="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Company -->
+      <div>
+        <div class="inline-flex rounded-md bg-white px-3 py-2">
+          <img
+            src="/images/junyu-logo.png"
+            alt={`${company.name} logo`}
+            width="2128"
+            height="496"
+            class="h-8 w-auto"
+            decoding="async"
+          />
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400">{company.name}</p>
+        <p class="mt-2 text-sm text-slate-500">Since {company.founded} · {company.city}</p>
+      </div>
+
+      <!-- Nav -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Explore</h2>
+        <ul class="mt-4 space-y-2">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="text-sm text-slate-400 hover:text-brand-400">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h2 class="text-sm font-semibold tracking-wide text-white uppercase">Contact</h2>
+        <ul class="mt-4 space-y-2 text-sm text-slate-400">
+          <li>{contact.contactName}</li>
+          <li>
+            <a href={`tel:${contact.tel.replace(/[^+\d]/g, '')}`} class="hover:text-brand-400">
+              Tel: {contact.tel}
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${contact.mobile.replace(/[^+\d]/g, '')}`} class="hover:text-brand-400">
+              Mobile: {contact.mobile}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contact.email}`} class="hover:text-brand-400">{contact.email}</a>
+          </li>
+          <li class="text-slate-500">{contact.address}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-slate-800 pt-6 text-xs text-slate-500">
+      © {year} {company.name}. All rights reserved.
+    </div>
+  </div>
+</footer>

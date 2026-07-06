@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCT_CATEGORIES, CATEGORY_LABELS } from '../../content.config';
+
+const products = (await getCollection('products', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+// Group products by category, preserving the canonical category order.
+const grouped = PRODUCT_CATEGORIES.map((category) => ({
+  category,
+  label: CATEGORY_LABELS[category],
+  items: products.filter((p) => p.data.category === category),
+})).filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  title="Products"
+  description="Sonic logging tubes (CSL), rebar couplers, grouting and cooling pipes, corrugated ducts and more pile-foundation pipe products from Junyu."
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">Product catalog</p>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">Pile-foundation pipe products</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+      From sonic logging tubes for pile integrity testing to rebar couplers and grouting pipes —
+      manufactured in-house with the capacity to supply projects worldwide.
+    </p>
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Product categories">
+      {
+        grouped.map((group) => (
+          <a
+            href={`#${group.category}`}
+            class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-500 hover:text-brand-600"
+          >
+            {group.label}
+          </a>
+        ))
+      }
+    </nav>
+  </Section>
+
+  <Section size="md">
+    <div class="space-y-16">
+      {
+        grouped.map((group) => (
+          <div id={group.category} class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-900">{group.label}</h2>
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((product) => (
+                <ProductCard product={product} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

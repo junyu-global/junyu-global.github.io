@@ -1,0 +1,103 @@
+---
+import { company, nav } from '../data/company';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-8">
+    <!-- Logo / wordmark -->
+    <a href="/" class="flex items-center" aria-label={`${company.name} home`}>
+      <img
+        src="/images/junyu-logo.png"
+        alt={`${company.name} logo`}
+        width="2128"
+        height="496"
+        class="h-9 w-auto sm:h-10"
+        decoding="async"
+      />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`text-sm font-medium transition-colors hover:text-brand-600 ${
+              isActive(item.href) ? 'text-brand-600' : 'text-slate-600'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/contact"
+        class="hidden rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-dark sm:inline-block"
+      >
+        Request a Quote
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        id="nav-toggle"
+        class="inline-flex items-center justify-center rounded-md p-2 text-slate-700 md:hidden"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav panel -->
+  <nav
+    id="mobile-nav"
+    class="hidden border-t border-slate-200 bg-white md:hidden"
+    aria-label="Mobile"
+  >
+    <div class="space-y-1 px-6 py-3">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`block rounded-md px-3 py-2 text-base font-medium ${
+              isActive(item.href)
+                ? 'bg-brand-50 text-brand-700'
+                : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contact"
+        class="mt-2 block rounded-md bg-accent px-3 py-2 text-center text-base font-semibold text-white hover:bg-accent-dark"
+      >
+        Request a Quote
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = panel?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

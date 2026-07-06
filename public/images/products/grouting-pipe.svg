@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#d9e1ea"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c9bad"/><stop offset=".3" stop-color="#eef3f8"/><stop offset=".52" stop-color="#c7d2de"/><stop offset="1" stop-color="#48566a"/></linearGradient>
+    <radialGradient id="cap" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#27313f"/><stop offset=".75" stop-color="#3c4a5b"/><stop offset="1" stop-color="#6b798b"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="6" fill="#069952"/>
+  <text x="40" y="56" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="2" fill="#9aa7b6">JUNYU BUILDING MATERIALS</text>
+  <ellipse cx="410" cy="470" rx="330" ry="24" fill="#0f172a" opacity=".07"/>
+  <g>
+    <rect x="150" y="188" width="540" height="52" rx="26" fill="url(#steel)"/><ellipse cx="150" cy="214" rx="14" ry="26" fill="url(#cap)"/><ellipse cx="150" cy="214" rx="6" ry="13" fill="#1b2430"/>
+    <rect x="150" y="252" width="540" height="52" rx="26" fill="url(#steel)"/><ellipse cx="150" cy="278" rx="14" ry="26" fill="url(#cap)"/><ellipse cx="150" cy="278" rx="6" ry="13" fill="#1b2430"/>
+    <rect x="150" y="316" width="540" height="52" rx="26" fill="url(#steel)"/><ellipse cx="150" cy="342" rx="14" ry="26" fill="url(#cap)"/><ellipse cx="150" cy="342" rx="6" ry="13" fill="#1b2430"/>
+    <rect x="150" y="380" width="540" height="52" rx="26" fill="url(#steel)"/><ellipse cx="150" cy="406" rx="14" ry="26" fill="url(#cap)"/><ellipse cx="150" cy="406" rx="6" ry="13" fill="#1b2430"/>
+  </g>
+  <rect x="318" y="180" width="26" height="260" rx="6" fill="#334155"/>
+  <rect x="520" y="180" width="26" height="260" rx="6" fill="#334155"/>
+  <text x="40" y="514" font-family="Arial, sans-serif" font-size="36" font-weight="800" fill="#1e293b">Grouting Pipe</text>
+  <text x="42" y="546" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#069952">Pile post-grouting &#183; low-carbon steel</text>
+</svg>

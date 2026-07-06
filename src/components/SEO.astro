@@ -1,0 +1,46 @@
+---
+import { company } from '../data/company';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Open Graph image path (absolute or site-relative). */
+  image?: string;
+  /** Override the page type for Open Graph. */
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = 'Sonic logging tubes (CSL tubes), rebar couplers and pile-foundation pipe products from Junyu — a Foshan-based manufacturer supplying EPC contractors and distributors worldwide.',
+  image = '/og-default.svg',
+  type = 'website',
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${company.shortName}` : `${company.shortName} — ${company.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:site_name" content={company.name} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />

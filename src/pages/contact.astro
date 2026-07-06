@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import RFQForm from '../components/RFQForm.astro';
+import { company, contact } from '../data/company';
+
+const products = (await getCollection('products', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const telHref = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
+---
+
+<BaseLayout
+  title="Contact & RFQ"
+  description={`Request a quote from ${company.name}. Send sizes, quantities and destination for sonic logging tubes, rebar couplers and pile-foundation pipes.`}
+>
+  <Section size="md" tone="light">
+    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">Contact</p>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">Request a quote</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+      Tell us what you need — sizes, quantities, destination and timeline — and our export team
+      will reply with pricing and lead times.
+    </p>
+  </Section>
+
+  <Section size="md">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <!-- Contact details -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-bold text-slate-900">Get in touch</h2>
+        <dl class="mt-6 space-y-5 text-sm">
+          <div>
+            <dt class="font-medium text-slate-500">Company</dt>
+            <dd class="mt-1 text-slate-800">{company.name}</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">Contact</dt>
+            <dd class="mt-1 text-slate-800">{contact.contactName}</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">Telephone</dt>
+            <dd class="mt-1">
+              <a href={telHref(contact.tel)} class="text-brand-600 hover:text-brand-700">{contact.tel}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">Mobile / WhatsApp</dt>
+            <dd class="mt-1">
+              <a href={telHref(contact.mobile)} class="text-brand-600 hover:text-brand-700">{contact.mobile}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">Email</dt>
+            <dd class="mt-1">
+              <a href={`mailto:${contact.email}`} class="text-brand-600 hover:text-brand-700">{contact.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-500">Address</dt>
+            <dd class="mt-1 text-slate-800">{contact.address}</dd>
+          </div>
+        </dl>
+
+        <!-- Map placeholder (real embed in a later pass) -->
+        <div class="mt-6 flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-400">
+          Map embed — placeholder
+        </div>
+      </div>
+
+      <!-- RFQ form -->
+      <div class="lg:col-span-3">
+        <h2 class="text-xl font-bold text-slate-900">Send your request</h2>
+        <p class="mt-1 text-sm text-slate-500">
+          Fields marked <span class="text-accent">*</span> are required.
+        </p>
+        <div class="mt-6">
+          <RFQForm products={products} />
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

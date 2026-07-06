@@ -1,0 +1,23 @@
+---
+import { stats } from '../data/company';
+
+interface Props {
+  /** Visual tone — defaults to the brand-green band. */
+  tone?: 'brand' | 'dark';
+}
+const { tone = 'brand' } = Astro.props;
+const labelColor = tone === 'brand' ? 'text-brand-100' : 'text-slate-400';
+const noteColor = tone === 'brand' ? 'text-brand-200' : 'text-slate-500';
+---
+
+<dl class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+  {
+    stats.map((stat) => (
+      <div>
+        <dt class={`text-sm font-medium ${labelColor}`}>{stat.label}</dt>
+        <dd class="mt-1 text-3xl font-bold tracking-tight text-white">{stat.value}</dd>
+        {stat.note && <p class={`mt-1 text-xs ${noteColor}`}>{stat.note}</p>}
+      </div>
+    ))
+  }
+</dl>

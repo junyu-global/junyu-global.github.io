@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf7"/><stop offset="1" stop-color="#bcd6ec"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9ec9"/><stop offset="1" stop-color="#3a7099"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect y="392" width="800" height="208" fill="url(#sea)"/>
+  <g stroke="#ffffff" opacity=".18" stroke-width="3"><line x1="0" y1="430" x2="800" y2="430"/><line x1="0" y1="470" x2="800" y2="470"/><line x1="0" y1="512" x2="800" y2="512"/></g>
+  <!-- deck -->
+  <rect x="0" y="300" width="800" height="20" fill="#475569"/>
+  <!-- pylon -->
+  <polygon points="396,110 404,110 416,300 384,300" fill="#334155"/>
+  <g stroke="#64748b" stroke-width="2.5" opacity=".85">
+    <line x1="400" y1="120" x2="180" y2="300"/><line x1="400" y1="120" x2="280" y2="300"/><line x1="400" y1="120" x2="520" y2="300"/><line x1="400" y1="120" x2="620" y2="300"/>
+  </g>
+  <!-- piles into sea -->
+  <g fill="#5b6b7d"><rect x="172" y="300" width="20" height="210"/><rect x="390" y="320" width="20" height="200"/><rect x="608" y="300" width="20" height="210"/></g>
+  <!-- pile caps -->
+  <g fill="#3f4d5e"><rect x="160" y="300" width="44" height="16"/><rect x="378" y="320" width="44" height="16"/><rect x="596" y="300" width="44" height="16"/></g>
+  <rect width="800" height="6" fill="#069952"/>
+  <text x="40" y="556" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#ffffff">Cross-Sea Bridge</text>
+  <text x="42" y="584" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="#bfe3cf">Pile integrity testing &#183; marine foundations</text>
+</svg>
