@@ -13,6 +13,7 @@ export const PRODUCT_CATEGORIES = [
   'perforated-grouting-pipe',
   'corrugated-duct',
   'filter-pipe',
+  'pile-tip',
   'composite-pipe',
 ] as const;
 
@@ -25,6 +26,7 @@ export const CATEGORY_LABELS: Record<(typeof PRODUCT_CATEGORIES)[number], string
   'perforated-grouting-pipe': 'Perforated Grouting Pipes',
   'corrugated-duct': 'Corrugated Ducts',
   'filter-pipe': 'Filter Pipes / Well Screens',
+  'pile-tip': 'Pile Tips (Pile Shoes)',
   'composite-pipe': 'Composite Pipes',
 };
 
@@ -37,6 +39,7 @@ export const CATEGORY_LABELS_ZH: Record<(typeof PRODUCT_CATEGORIES)[number], str
   'perforated-grouting-pipe': '钢花管',
   'corrugated-duct': '预应力波纹管',
   'filter-pipe': '滤水管 / 井管',
+  'pile-tip': '桩尖',
   'composite-pipe': '复合管',
 };
 

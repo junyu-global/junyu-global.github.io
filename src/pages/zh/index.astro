@@ -46,8 +46,16 @@ const valueProps = [
 <BaseLayout lang={lang}>
   <!-- Hero -->
   <section class="relative overflow-hidden bg-slate-900">
-    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-brand-900 opacity-95"></div>
-    <div class="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_top_right,_var(--color-brand-600),transparent_60%)] opacity-30"></div>
+    <img
+      src="/images/hero-pipes.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover opacity-45"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/80 to-brand-900/70"></div>
+    <div class="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(ellipse_at_top_right,_var(--color-brand-600),transparent_60%)] opacity-25"></div>
     <div class="relative mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
       <div class="max-w-2xl">
         <p class="text-sm font-semibold tracking-wide text-brand-400 uppercase">
@@ -57,7 +65,7 @@ const valueProps = [
           面向全球桩基工程的声测管与钢筋连接套筒
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-slate-300">
-          骏宇规模化生产声测管（CSL 管）、钢筋连接套筒及各类桩基工程管材，
+          骏余规模化生产声测管（CSL 管）、钢筋连接套筒及各类桩基工程管材，
           为全球市场的 EPC 承包商、基桩检测机构与经销商供货。
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
@@ -136,7 +144,7 @@ const valueProps = [
         <div class="flex items-end justify-between gap-4">
           <div>
             <h2 class="text-3xl font-bold text-slate-900">全球项目验证</h2>
-            <p class="mt-2 text-slate-600">采用骏宇产品的桩基工程项目。</p>
+            <p class="mt-2 text-slate-600">采用骏余产品的桩基工程项目。</p>
           </div>
           <a href="/zh/cases" class="hidden shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:block">
             全部案例 →

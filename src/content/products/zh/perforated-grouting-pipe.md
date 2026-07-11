@@ -6,7 +6,10 @@ summary: >-
   带排孔并外套胶套的钢管（"钢花管"），用于将浆液均匀注入周围土体或岩体。
 order: 1
 featured: false
-image: /images/products/perforated-grouting-pipe.svg
+image: /images/products/perforated-grouting-pipe.jpg
+gallery:
+  - /images/products/perforated-grouting-pipe-2.jpg
+  - /images/products/perforated-grouting-pipe-3.jpg
 specs:
   material: "低碳钢"
   application: "土体 / 岩体注浆与地层加固"

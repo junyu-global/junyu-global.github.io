@@ -10,7 +10,7 @@ const lang = 'zh';
 const yearsInBusiness = new Date().getFullYear() - company.founded;
 
 const timeline = [
-  { year: '2008', title: '公司成立', text: `骏宇成立于中国广东佛山。` },
+  { year: '2008', title: '公司成立', text: `骏余成立于中国广东佛山。` },
   { year: '—', title: 'ISO 质量体系', text: '质量管理体系通过认证（证书编号 04924Q01736R0S）。' },
   { year: '—', title: '产能扩大', text: '声测管月产能达约 200 万米，钢筋连接套筒月产能达约 100 万件。' },
   { year: '至今', title: '持续拓展出口', text: '在供应国内的同时，不断拓展海外市场。' },
@@ -39,7 +39,7 @@ const timeline = [
         <h2 class="text-2xl font-bold text-slate-900">我们是谁</h2>
         <div class="mt-4 space-y-4 leading-relaxed text-slate-600">
           <p>
-            骏宇成立于 {company.founded} 年，位于中国广东佛山，是一家专业生产声测管（CSL 管）
+            骏余成立于 {company.founded} 年，位于中国广东佛山，是一家专业生产声测管（CSL 管）
             与钢筋连接套筒、服务于桩基与土木工程项目的厂家。拥有超过 {yearsInBusiness} 年生产经验，
             研发、制造与销售均由公司自主完成。
           </p>
@@ -66,10 +66,24 @@ const timeline = [
             ))
           }
         </ul>
-        <p class="mt-4 text-sm text-slate-400">
-          工厂与设备照片待补充（当前为占位）。
-        </p>
       </div>
+    </div>
+
+    <!-- Factory photos -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          { src: '/images/about/factory-gate.jpg', alt: '骏余工厂大门', label: '工厂大门' },
+          { src: '/images/about/production-line.jpg', alt: '制管生产线', label: '生产线' },
+          { src: '/images/about/thread-machines.jpg', alt: '滚丝设备', label: '螺纹加工车间' },
+          { src: '/images/about/warehouse-tubes.jpg', alt: '成品仓库', label: '成品仓库' },
+        ].map((ph) => (
+          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+            <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+            <figcaption class="px-3 py-2 text-xs font-medium text-slate-500">{ph.label}</figcaption>
+          </figure>
+        ))
+      }
     </div>
   </Section>
 
@@ -89,6 +103,19 @@ const timeline = [
     </p>
     <div class="mt-8">
       <CertStrip lang={lang} />
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-3 lg:max-w-3xl">
+      {
+        ['/images/certs/cert-1.jpg', '/images/certs/cert-2.jpg', '/images/certs/cert-3.jpg'].map((src) => (
+          <img
+            src={src}
+            alt="管理体系认证证书"
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-lg border border-slate-200 shadow-sm"
+          />
+        ))
+      }
     </div>
   </Section>
 

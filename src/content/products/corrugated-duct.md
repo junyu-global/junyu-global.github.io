@@ -6,7 +6,10 @@ summary: >-
   prestressed concrete, then are grouted for corrosion protection.
 order: 1
 featured: false
-image: /images/products/corrugated-duct.svg
+image: /images/products/corrugated-duct.jpg
+gallery:
+  - /images/products/corrugated-duct-2.jpg
+  - /images/products/corrugated-duct-3.jpg
 specs:
   material: "Galvanised / steel strip"
   application: "Post-tensioning tendon ducts"

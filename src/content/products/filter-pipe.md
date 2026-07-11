@@ -6,7 +6,10 @@ summary: >-
   dewatering wells and drainage systems.
 order: 1
 featured: false
-image: /images/products/filter-pipe.svg
+image: /images/products/filter-pipe.jpg
+gallery:
+  - /images/products/filter-pipe-2.jpg
+  - /images/products/filter-pipe-3.jpg
 specs:
   material: "Steel"
   application: "Dewatering wells and drainage"

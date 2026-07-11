@@ -7,7 +7,11 @@ summary: >-
   月产能高达 200 万米。
 order: 1
 featured: true
-image: /images/products/sonic-logging-tube.svg
+image: /images/products/sonic-logging-tube.jpg
+gallery:
+  - /images/products/sonic-logging-tube-2.jpg
+  - /images/products/sonic-logging-tube-3.jpg
+  - /images/products/sonic-logging-tube-4.jpg
 jointTypes:
   - 卡扣式（钳压式）
   - 液压式
@@ -38,7 +42,7 @@ standards:
 混凝土养护后，将探头放入成对的管中，测量超声波穿过桩身截面的传播时间，从而发现空洞、
 夹泥和缩颈等缺陷。
 
-骏宇提供五种接头形式的声测管，方便安装人员根据现场条件与检测标准进行选择。接头具有良好的
+骏余提供五种接头形式的声测管，方便安装人员根据现场条件与检测标准进行选择。接头具有良好的
 水密性，可在浇筑过程中防止水泥浆进入管内。
 
 > 具体直径、壁厚与接头形式按订单确认。请通过 [询价表单](/zh/contact?product=sonic-logging-tube)

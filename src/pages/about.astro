@@ -65,10 +65,24 @@ const timeline = [
             ))
           }
         </ul>
-        <p class="mt-4 text-sm text-slate-400">
-          Factory and equipment photos to be added (placeholders in v1).
-        </p>
       </div>
+    </div>
+
+    <!-- Factory photos -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          { src: '/images/about/factory-gate.jpg', alt: 'Junyu factory entrance', label: 'Factory entrance' },
+          { src: '/images/about/production-line.jpg', alt: 'Tube production line', label: 'Production line' },
+          { src: '/images/about/thread-machines.jpg', alt: 'Thread-rolling machines', label: 'Threading workshop' },
+          { src: '/images/about/warehouse-tubes.jpg', alt: 'Finished tubes in warehouse', label: 'Finished-goods warehouse' },
+        ].map((ph) => (
+          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+            <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+            <figcaption class="px-3 py-2 text-xs font-medium text-slate-500">{ph.label}</figcaption>
+          </figure>
+        ))
+      }
     </div>
   </Section>
 
@@ -88,6 +102,19 @@ const timeline = [
     </p>
     <div class="mt-8">
       <CertStrip />
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-3 lg:max-w-3xl">
+      {
+        ['/images/certs/cert-1.jpg', '/images/certs/cert-2.jpg', '/images/certs/cert-3.jpg'].map((src) => (
+          <img
+            src={src}
+            alt="Management system certificate"
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-lg border border-slate-200 shadow-sm"
+          />
+        ))
+      }
     </div>
   </Section>
 

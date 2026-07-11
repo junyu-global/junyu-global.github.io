@@ -6,7 +6,9 @@ summary: >-
   grout under pressure to the target depth.
 order: 1
 featured: false
-image: /images/products/grouting-pipe.svg
+image: /images/products/grouting-pipe.jpg
+gallery:
+  - /images/products/grouting-pipe-2.jpg
 specs:
   material: "Low-carbon steel"
   application: "Post-grouting of bored piles; ground / foundation grouting"

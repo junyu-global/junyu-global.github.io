@@ -6,7 +6,9 @@ summary: >-
   用于桩底 / 桩侧注浆及地基加固的钢管，可将浆液加压输送至目标深度。
 order: 1
 featured: false
-image: /images/products/grouting-pipe.svg
+image: /images/products/grouting-pipe.jpg
+gallery:
+  - /images/products/grouting-pipe-2.jpg
 specs:
   material: "低碳钢"
   application: "钻孔灌注桩后注浆；地基 / 基础注浆"

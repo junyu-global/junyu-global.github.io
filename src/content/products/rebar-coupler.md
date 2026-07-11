@@ -6,7 +6,10 @@ summary: >-
   up to 1,000,000 pcs per month.
 order: 2
 featured: true
-image: /images/products/rebar-coupler.svg
+image: /images/products/rebar-coupler.jpg
+gallery:
+  - /images/products/rebar-coupler-2.jpg
+  - /images/products/rebar-coupler-3.jpg
 specs:
   diameter: "For rebar Ø12–40 mm"
   material: "45# steel / alloy steel"

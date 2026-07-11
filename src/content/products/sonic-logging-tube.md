@@ -6,7 +6,11 @@ summary: >-
   the core product line, produced at up to 2,000,000 m per month.
 order: 1
 featured: true
-image: /images/products/sonic-logging-tube.svg
+image: /images/products/sonic-logging-tube.jpg
+gallery:
+  - /images/products/sonic-logging-tube-2.jpg
+  - /images/products/sonic-logging-tube-3.jpg
+  - /images/products/sonic-logging-tube-4.jpg
 jointTypes:
   - Clamp-press type
   - Hydraulic type

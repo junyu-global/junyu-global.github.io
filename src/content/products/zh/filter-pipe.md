@@ -6,7 +6,10 @@ summary: >-
   开槽或打孔的钢管，进水挡砂——用于降水井与排水系统。
 order: 1
 featured: false
-image: /images/products/filter-pipe.svg
+image: /images/products/filter-pipe.jpg
+gallery:
+  - /images/products/filter-pipe-2.jpg
+  - /images/products/filter-pipe-3.jpg
 specs:
   material: "钢"
   application: "降水井与排水"

@@ -6,7 +6,10 @@ summary: >-
   distributing grout into surrounding soil or rock.
 order: 1
 featured: false
-image: /images/products/perforated-grouting-pipe.svg
+image: /images/products/perforated-grouting-pipe.jpg
+gallery:
+  - /images/products/perforated-grouting-pipe-2.jpg
+  - /images/products/perforated-grouting-pipe-3.jpg
 specs:
   material: "Low-carbon steel"
   application: "Soil / rock grouting and ground reinforcement"

@@ -6,7 +6,10 @@ summary: >-
   螺旋波纹金属管，用于预应力混凝土中容纳后张预应力筋，张拉后注浆以防腐。
 order: 1
 featured: false
-image: /images/products/corrugated-duct.svg
+image: /images/products/corrugated-duct.jpg
+gallery:
+  - /images/products/corrugated-duct-2.jpg
+  - /images/products/corrugated-duct-3.jpg
 specs:
   material: "镀锌 / 钢带"
   application: "后张预应力筋孔道"
