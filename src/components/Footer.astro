@@ -56,11 +56,6 @@ const contactName = lang === 'zh' ? contact.contactNameZh : contact.contactName;
         <ul class="mt-4 space-y-2 text-sm text-slate-400">
           <li>{contactName}</li>
           <li>
-            <a href={`tel:${contact.tel.replace(/[^+\d]/g, '')}`} class="hover:text-brand-400">
-              {t('form.telephone')}: {contact.tel}
-            </a>
-          </li>
-          <li>
             <a href={`tel:${contact.mobile.replace(/[^+\d]/g, '')}`} class="hover:text-brand-400">
               {t('form.mobile')}: {contact.mobile}
             </a>

@@ -77,7 +77,6 @@ export const getCertifications = (lang: 'en' | 'zh') =>
 export const contact = {
   contactName: 'Ms. Meihua Zhan',
   contactNameZh: '占美华女士',
-  tel: '+86 757-8127-3530',
   mobile: '+86 181-2569-1594',
   // Export-facing email for the English site.
   email: 'junyupipe@gmail.com',
