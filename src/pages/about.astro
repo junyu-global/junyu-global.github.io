@@ -4,17 +4,15 @@ import Section from '../components/Section.astro';
 import StatsBand from '../components/StatsBand.astro';
 import CertStrip from '../components/CertStrip.astro';
 import CTABanner from '../components/CTABanner.astro';
-import { company } from '../data/company';
+import { company, exportMilestone } from '../data/company';
 
 const yearsInBusiness = new Date().getFullYear() - company.founded;
 
-// Company timeline. Only `2008` is a verified date; later milestones are undated
-// to avoid inventing years — add real dates as they are confirmed.
 const timeline = [
   { year: '2008', title: 'Company founded', text: `${company.shortName} established in ${company.city}.` },
-  { year: '—', title: 'ISO quality system', text: 'Quality-management system certified (Cert. 04924Q01736R0S).' },
+  { year: '2024–2027', title: 'Three ISO management systems', text: 'ISO 9001 quality, ISO 14001 environment and ISO 45001 occupational health & safety certificates are valid through October 2027.' },
   { year: '—', title: 'Capacity scaled up', text: 'Reached ~2,000,000 m/month of sonic logging tubes and ~1,000,000 pcs/month of rebar couplers.' },
-  { year: 'Today', title: 'Growing exports', text: 'Supplying nationwide and expanding into international markets.' },
+  { year: '2026', title: 'First overseas export completed', text: `${exportMilestone.shipment} of ${exportMilestone.sizes} ${exportMilestone.product} delivered to ${exportMilestone.destination}.` },
 ];
 ---
 
@@ -37,14 +35,16 @@ const timeline = [
         <div class="mt-4 space-y-4 leading-relaxed text-slate-600">
           <p>
             Founded in {company.founded} in {company.city}, {company.shortName} is a manufacturer
-            specialising in sonic logging tubes (CSL tubes) and rebar couplers for pile-foundation
-            and civil-engineering projects. With over {yearsInBusiness} years of production
+            specialising in sonic logging tubes (CSL tubes), rebar couplers and related foundation
+            materials for infrastructure and civil-engineering projects. With over {yearsInBusiness} years of production
             experience, we handle R&D, manufacturing and sales in-house.
           </p>
           <p>
             A registered capital of RMB 20 million and fixed assets of over RMB 20 million back a
             production base sized for high-volume, schedule-driven orders — with growing capacity
-            dedicated to export customers.
+            dedicated to export customers. The representative range now includes eight product lines:
+            sonic tubes, rebar couplers, pile tips, grouting pipes, filter pipes, metal corrugated
+            pipes, prestressed steel strand and perforated steel pipes.
           </p>
         </div>
       </div>
@@ -56,6 +56,7 @@ const timeline = [
               'In-house R&D, production and sales across the full product range',
               '~2,000,000 m/month sonic logging tube capacity',
               '~1,000,000 pcs/month rebar coupler capacity',
+              '>20,000,000 m annual sonic-tube sales; 15,000,000 couplers annually',
               'Nationwide delivery; export logistics support',
             ].map((item) => (
               <li class="flex gap-3">
@@ -98,7 +99,8 @@ const timeline = [
   <Section size="md">
     <h2 class="text-2xl font-bold text-slate-900">Certifications & quality</h2>
     <p class="mt-2 max-w-2xl text-slate-600">
-      Quality is managed under a certified ISO quality-management system.
+      Certified management systems cover quality, environmental performance, and occupational
+      health and safety. All three certificates are valid through October 29, 2027.
     </p>
     <div class="mt-8">
       <CertStrip />

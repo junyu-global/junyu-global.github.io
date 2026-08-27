@@ -18,25 +18,25 @@ const grouped = PRODUCT_CATEGORIES.map((category) => ({
   label: labels[category],
   items: products.filter((p) => p.data.category === category),
 })).filter((group) => group.items.length > 0);
+const orderedProducts = grouped.flatMap((group) => group.items);
 ---
 
 <BaseLayout
   lang={lang}
   title="产品"
-  description="骏余提供声测管（CSL）、钢筋连接套筒、注浆管与冷却管、预应力波纹管等多种桩基工程管材。"
+  description="骏余八大类代表产品：声测管、钢筋连接套筒、桩尖、注浆管、滤水管、金属波纹管、预应力钢绞线与钢花管。"
 >
   <Section size="md" tone="light">
     <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">产品目录</p>
-    <h1 class="mt-2 text-4xl font-bold text-slate-900">桩基工程管材</h1>
+    <h1 class="mt-2 text-4xl font-bold text-slate-900">基础工程与基础设施材料</h1>
     <p class="mt-4 max-w-2xl text-lg text-slate-600">
-      从用于基桩完整性检测的声测管，到钢筋连接套筒与注浆管——全部自有生产，
-      产能可供应全球项目。
+      按最新公司简介展示八大类代表产品，可根据工程要求提供定制与出口配套服务。
     </p>
     <nav class="mt-6 flex flex-wrap gap-2" aria-label="产品分类">
       {
         grouped.map((group) => (
           <a
-            href={`#${group.category}`}
+            href={`/zh/products/${group.category}`}
             class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-500 hover:text-brand-600"
           >
             {group.label}
@@ -47,19 +47,10 @@ const grouped = PRODUCT_CATEGORIES.map((category) => ({
   </Section>
 
   <Section size="md">
-    <div class="space-y-16">
-      {
-        grouped.map((group) => (
-          <div id={group.category} class="scroll-mt-24">
-            <h2 class="text-2xl font-bold text-slate-900">{group.label}</h2>
-            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {group.items.map((product) => (
-                <ProductCard product={product} lang={lang} />
-              ))}
-            </div>
-          </div>
-        ))
-      }
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {orderedProducts.map((product) => (
+        <ProductCard product={product} lang={lang} />
+      ))}
     </div>
   </Section>
 </BaseLayout>

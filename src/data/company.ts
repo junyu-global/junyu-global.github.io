@@ -10,11 +10,11 @@ export const company = {
   nameZh: '佛山市南海区骏余建筑材料有限公司',
   founded: 2008,
   city: 'Foshan, Guangdong, China',
-  tagline: 'Sonic logging tubes & rebar couplers for pile-foundation projects worldwide',
+  tagline: 'Foundation materials manufactured in Foshan and supplied worldwide',
   positioning:
-    'One of China’s larger sonic-logging-tube manufacturers, with full in-house R&D, ' +
-    'production and sales — supplying infrastructure and civil-engineering projects ' +
-    'nationwide and, increasingly, for export.',
+    'An integrated manufacturer of sonic logging tubes, rebar couplers and related ' +
+    'foundation materials, with in-house R&D, production and sales for major infrastructure ' +
+    'projects across China and growing international markets.',
 } as const;
 
 /** Headline trust numbers shown in the stats band. */
@@ -36,17 +36,32 @@ export const statsZh: { value: string; label: string; note?: string }[] = [
 /** Certifications & quality credentials. Add honors here as they are verified. */
 export const certifications: { name: string; detail?: string }[] = [
   {
-    name: 'ISO Quality Management System',
-    detail: 'Certificate No. 04924Q01736R0S',
+    name: 'ISO 9001:2015 Quality Management',
+    detail: '04924Q01736R0S · valid through Oct. 29, 2027',
   },
-  // TODO: add further honors/standards once verified — do not invent.
+  {
+    name: 'ISO 14001:2015 Environmental Management',
+    detail: '04924E00944R1S · valid through Oct. 29, 2027',
+  },
+  {
+    name: 'ISO 45001:2018 Occupational Health & Safety',
+    detail: '04924S00834R1S · valid through Oct. 29, 2027',
+  },
 ];
 
 /** Chinese labels for certifications (certificate numbers are language-neutral). */
 export const certificationsZh: { name: string; detail?: string }[] = [
   {
-    name: 'ISO 质量管理体系认证',
-    detail: '证书编号 04924Q01736R0S',
+    name: 'ISO 9001:2015 质量管理体系',
+    detail: '04924Q01736R0S · 有效期至 2027 年 10 月 29 日',
+  },
+  {
+    name: 'ISO 14001:2015 环境管理体系',
+    detail: '04924E00944R1S · 有效期至 2027 年 10 月 29 日',
+  },
+  {
+    name: 'ISO 45001:2018 职业健康安全管理体系',
+    detail: '04924S00834R1S · 有效期至 2027 年 10 月 29 日',
   },
 ];
 
@@ -60,20 +75,28 @@ export const getCertifications = (lang: 'en' | 'zh') =>
  * Keep accurate; do not fabricate.
  */
 export const contact = {
-  contactName: 'Ms. Zhan',
-  contactNameZh: '占女士',
+  contactName: 'Ms. Meihua Zhan',
+  contactNameZh: '占美华女士',
   tel: '+86 757-8127-3530',
-  mobile: '+86 138-2341-6191',
+  mobile: '+86 181-2569-1594',
   // Export-facing email for the English site.
   email: 'junyupipe@gmail.com',
   // Domestic email — reference only, not shown prominently on the export site.
   emailDomestic: '825086359@qq.com',
-  address:
-    '~400 m northwest of Mahong Market, Pingsheng Industrial Zone, ' +
-    'Nanhai District, Foshan, Guangdong, China',
-  addressZh: '中国广东省佛山市南海区平胜工业区（麻鸿市场西北约 400 米）',
+  address: 'Pingsheng Industrial Zone, Guicheng Subdistrict, Nanhai District, Foshan, Guangdong, China',
+  addressZh: '中国广东省佛山市南海区桂城街道平胜工业区',
   // TODO Phase 2: replace with the purchased English domain + dedicated sales@ inbox.
   domain: 'junyu-export.example.com',
+} as const;
+
+/** Verified international milestone from the August 2026 company profile. */
+export const exportMilestone = {
+  year: 2026,
+  destination: 'Ethiopia',
+  product: '7-wire prestressed steel strand',
+  sizes: '12.7 mm & 15.2 mm',
+  shipment: '6 × 20-ft containers',
+  partner: 'ZAWIYA Trading Co., Ltd. (Guangzhou, China)',
 } as const;
 
 /** Primary navigation — single source so Header & Footer stay in sync. */

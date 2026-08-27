@@ -8,39 +8,36 @@ import { glob } from 'astro/loaders';
 export const PRODUCT_CATEGORIES = [
   'sonic-logging-tube',
   'rebar-coupler',
-  'grouting-pipe',
-  'cooling-pipe',
-  'perforated-grouting-pipe',
-  'corrugated-duct',
-  'filter-pipe',
   'pile-tip',
-  'composite-pipe',
+  'grouting-pipe',
+  'filter-pipe',
+  'corrugated-duct',
+  'steel-strand',
+  'perforated-grouting-pipe',
 ] as const;
 
 /** Human-readable labels for each category (single source for nav/headings). */
 export const CATEGORY_LABELS: Record<(typeof PRODUCT_CATEGORIES)[number], string> = {
   'sonic-logging-tube': 'Sonic Logging Tubes (CSL)',
   'rebar-coupler': 'Rebar Couplers',
-  'grouting-pipe': 'Grouting Pipes',
-  'cooling-pipe': 'Cooling Pipes',
-  'perforated-grouting-pipe': 'Perforated Grouting Pipes',
-  'corrugated-duct': 'Corrugated Ducts',
-  'filter-pipe': 'Filter Pipes / Well Screens',
   'pile-tip': 'Pile Tips (Pile Shoes)',
-  'composite-pipe': 'Composite Pipes',
+  'grouting-pipe': 'Grouting Pipes',
+  'filter-pipe': 'Filter Pipes / Well Screens',
+  'corrugated-duct': 'Metal Corrugated Pipes',
+  'steel-strand': 'Prestressed Steel Strand',
+  'perforated-grouting-pipe': 'Perforated Steel Pipes',
 };
 
 /** Chinese category labels (mirrors CATEGORY_LABELS). */
 export const CATEGORY_LABELS_ZH: Record<(typeof PRODUCT_CATEGORIES)[number], string> = {
   'sonic-logging-tube': '声测管（CSL）',
   'rebar-coupler': '钢筋连接套筒',
-  'grouting-pipe': '注浆管',
-  'cooling-pipe': '冷却管',
-  'perforated-grouting-pipe': '钢花管',
-  'corrugated-duct': '预应力波纹管',
-  'filter-pipe': '滤水管 / 井管',
   'pile-tip': '桩尖',
-  'composite-pipe': '复合管',
+  'grouting-pipe': '注浆管',
+  'filter-pipe': '滤水管 / 井管',
+  'corrugated-duct': '金属波纹管',
+  'steel-strand': '预应力钢绞线',
+  'perforated-grouting-pipe': '钢花管',
 };
 
 /** Locale-aware category label lookup. */
@@ -72,6 +69,9 @@ const products = defineCollection({
     // v1 placeholder images live in /public/images/...; swap to astro:assets with real photos.
     image: z.string().optional(),
     gallery: z.array(z.string()).optional(),
+    imageCredit: z.string().optional(),
+    imageSource: z.string().url().optional(),
+    imageLicense: z.string().optional(),
     // Sonic-tube joint types: Clamp-press / Hydraulic / Socket / Threaded / Sleeve
     jointTypes: z.array(z.string()).optional(),
     // Structured headline specs (all optional — never invent values).
@@ -112,6 +112,9 @@ const cases = defineCollection({
     draft: z.boolean().default(false),
     image: z.string().optional(),
     gallery: z.array(z.string()).optional(),
+    imageCredit: z.string().optional(),
+    imageSource: z.string().url().optional(),
+    imageLicense: z.string().optional(),
     // Product slugs used on this project → rendered as links.
     productsUsed: z.array(z.string()).optional(),
     summary: z.string(),

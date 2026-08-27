@@ -4,16 +4,16 @@ import Section from '../../components/Section.astro';
 import StatsBand from '../../components/StatsBand.astro';
 import CertStrip from '../../components/CertStrip.astro';
 import CTABanner from '../../components/CTABanner.astro';
-import { company } from '../../data/company';
+import { company, exportMilestone } from '../../data/company';
 
 const lang = 'zh';
 const yearsInBusiness = new Date().getFullYear() - company.founded;
 
 const timeline = [
   { year: '2008', title: '公司成立', text: `骏余成立于中国广东佛山。` },
-  { year: '—', title: 'ISO 质量体系', text: '质量管理体系通过认证（证书编号 04924Q01736R0S）。' },
+  { year: '2024–2027', title: '三项 ISO 管理体系', text: 'ISO 9001 质量、ISO 14001 环境及 ISO 45001 职业健康安全证书有效期至 2027 年 10 月。' },
   { year: '—', title: '产能扩大', text: '声测管月产能达约 200 万米，钢筋连接套筒月产能达约 100 万件。' },
-  { year: '至今', title: '持续拓展出口', text: '在供应国内的同时，不断拓展海外市场。' },
+  { year: '2026', title: '完成首次海外出口', text: `6 个 20 英尺货柜、规格 ${exportMilestone.sizes} 的七线预应力钢绞线发往埃塞俄比亚。` },
 ];
 ---
 
@@ -40,12 +40,13 @@ const timeline = [
         <div class="mt-4 space-y-4 leading-relaxed text-slate-600">
           <p>
             骏余成立于 {company.founded} 年，位于中国广东佛山，是一家专业生产声测管（CSL 管）
-            与钢筋连接套筒、服务于桩基与土木工程项目的厂家。拥有超过 {yearsInBusiness} 年生产经验，
+            与相关基础工程材料、服务于基础设施与土木工程项目的厂家。拥有超过 {yearsInBusiness} 年生产经验，
             研发、制造与销售均由公司自主完成。
           </p>
           <p>
             注册资本 2000 万元，固定资产超 2000 万元，生产基地规模可承接大批量、赶工期订单，
-            并有不断增长的产能专门面向出口客户。
+            并有不断增长的产能专门面向出口客户。代表产品包括声测管、钢筋套筒、桩尖、注浆管、
+            滤水管、金属波纹管、预应力钢绞线及钢花管八大类。
           </p>
         </div>
       </div>
@@ -57,6 +58,7 @@ const timeline = [
               '全产品线研发、生产、销售一体化',
               '声测管产能约 200 万米/月',
               '钢筋连接套筒产能约 100 万件/月',
+              '声测管年销量超 2000 万米；套筒年销量 1500 万件',
               '全国配送；提供出口物流支持',
             ].map((item) => (
               <li class="flex gap-3">
@@ -99,7 +101,7 @@ const timeline = [
   <Section size="md">
     <h2 class="text-2xl font-bold text-slate-900">认证与品质</h2>
     <p class="mt-2 max-w-2xl text-slate-600">
-      品质在通过认证的 ISO 质量管理体系下进行管理。
+      质量、环境及职业健康安全管理均已通过 ISO 体系认证，三项证书有效期至 2027 年 10 月 29 日。
     </p>
     <div class="mt-8">
       <CertStrip lang={lang} />

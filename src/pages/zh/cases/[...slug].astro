@@ -57,11 +57,23 @@ const meta = [
 
         {
           data.image && (
-            <img
-              src={data.image}
-              alt={data.title}
-              class="mt-8 w-full rounded-lg border border-slate-200 object-cover"
-            />
+            <figure class="mt-8">
+              <img
+                src={data.image}
+                alt={data.title}
+                class="aspect-[16/10] w-full rounded-lg border border-slate-200 object-cover"
+              />
+              {data.imageCredit && (
+                <figcaption class="mt-2 text-xs text-slate-500">
+                  图片：{data.imageSource ? (
+                    <a href={data.imageSource} rel="noopener noreferrer" class="underline hover:text-brand-600">
+                      {data.imageCredit}
+                    </a>
+                  ) : data.imageCredit}
+                  {data.imageLicense && <> · {data.imageLicense}</>}
+                </figcaption>
+              )}
+            </figure>
           )
         }
 

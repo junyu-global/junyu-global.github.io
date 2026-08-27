@@ -65,9 +65,16 @@ const telHref = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
           </div>
         </dl>
 
-        <div class="mt-6 flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-400">
-          地图 — 占位
-        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Pingsheng+Industrial+Zone+Guicheng+Nanhai+Foshan+Guangdong+China"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 block rounded-lg border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-brand-400 hover:bg-brand-50"
+        >
+          <span class="text-sm font-semibold text-slate-900">工厂位置</span>
+          <span class="mt-1 block text-sm text-slate-600">广东省佛山市南海区桂城平胜工业区</span>
+          <span class="mt-3 inline-flex text-sm font-semibold text-brand-600">在 Google 地图中查看 →</span>
+        </a>
       </div>
 
       <!-- RFQ form -->

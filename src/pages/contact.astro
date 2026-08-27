@@ -64,10 +64,16 @@ const telHref = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
           </div>
         </dl>
 
-        <!-- Map placeholder (real embed in a later pass) -->
-        <div class="mt-6 flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-400">
-          Map embed — placeholder
-        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Pingsheng+Industrial+Zone+Guicheng+Nanhai+Foshan+Guangdong+China"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 block rounded-lg border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-brand-400 hover:bg-brand-50"
+        >
+          <span class="text-sm font-semibold text-slate-900">Factory location</span>
+          <span class="mt-1 block text-sm text-slate-600">Pingsheng Industrial Zone, Nanhai, Foshan</span>
+          <span class="mt-3 inline-flex text-sm font-semibold text-brand-600">Open in Google Maps →</span>
+        </a>
       </div>
 
       <!-- RFQ form -->
