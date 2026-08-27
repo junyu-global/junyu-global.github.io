@@ -10,10 +10,12 @@ export const PRODUCT_CATEGORIES = [
   'rebar-coupler',
   'pile-tip',
   'grouting-pipe',
+  'cooling-pipe',
   'filter-pipe',
   'corrugated-duct',
   'steel-strand',
   'perforated-grouting-pipe',
+  'composite-pipe',
 ] as const;
 
 /** Human-readable labels for each category (single source for nav/headings). */
@@ -22,10 +24,12 @@ export const CATEGORY_LABELS: Record<(typeof PRODUCT_CATEGORIES)[number], string
   'rebar-coupler': 'Rebar Couplers',
   'pile-tip': 'Pile Tips (Pile Shoes)',
   'grouting-pipe': 'Grouting Pipes',
+  'cooling-pipe': 'Cooling Pipes',
   'filter-pipe': 'Filter Pipes / Well Screens',
   'corrugated-duct': 'Metal Corrugated Pipes',
   'steel-strand': 'Prestressed Steel Strand',
   'perforated-grouting-pipe': 'Perforated Steel Pipes',
+  'composite-pipe': 'Composite Pipes (GRP/FRP)',
 };
 
 /** Chinese category labels (mirrors CATEGORY_LABELS). */
@@ -34,10 +38,12 @@ export const CATEGORY_LABELS_ZH: Record<(typeof PRODUCT_CATEGORIES)[number], str
   'rebar-coupler': '钢筋连接套筒',
   'pile-tip': '桩尖',
   'grouting-pipe': '注浆管',
+  'cooling-pipe': '冷却管',
   'filter-pipe': '滤水管 / 井管',
   'corrugated-duct': '金属波纹管',
   'steel-strand': '预应力钢绞线',
   'perforated-grouting-pipe': '钢花管',
+  'composite-pipe': '复合管（GRP/FRP）',
 };
 
 /** Locale-aware category label lookup. */
