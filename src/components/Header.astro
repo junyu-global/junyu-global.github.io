@@ -20,8 +20,14 @@ const enHref = switchLocalePath(path, 'en');
 const zhHref = switchLocalePath(path, 'zh');
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-8">
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-[0_1px_20px_rgba(15,23,42,0.04)] backdrop-blur-xl">
+  <div class="hidden bg-slate-950 text-slate-300 sm:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-[11px] font-medium tracking-wide lg:px-8">
+      <span>{lang === 'zh' ? '佛山制造 · 服务全球工程项目' : 'Foshan manufacturing · Worldwide project supply'}</span>
+      <span class="text-brand-400">ISO 9001 · ISO 14001 · ISO 45001</span>
+    </div>
+  </div>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3.5 lg:px-8">
     <!-- Logo -->
     <a href={homeHref} class="flex items-center" aria-label={`${company.name} home`}>
       <img
@@ -35,14 +41,14 @@ const zhHref = switchLocalePath(path, 'zh');
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary">
       {
         nav.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            class={`text-sm font-medium transition-colors hover:text-brand-600 ${
-              isActive(item.href) ? 'text-brand-600' : 'text-slate-600'
+            class={`relative py-2 text-sm font-semibold transition-colors hover:text-brand-600 ${
+              isActive(item.href) ? 'text-brand-700 after:absolute after:inset-x-0 after:-bottom-3.5 after:h-0.5 after:bg-brand-600' : 'text-slate-600'
             }`}
           >
             {item.label}
@@ -75,7 +81,7 @@ const zhHref = switchLocalePath(path, 'zh');
 
       <a
         href={contactHref}
-        class="hidden rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-dark sm:inline-block"
+        class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-accent/20 transition-all hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-md sm:inline-block"
       >
         {t('cta.requestQuote')}
       </a>

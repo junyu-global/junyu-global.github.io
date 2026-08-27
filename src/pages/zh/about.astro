@@ -15,6 +15,15 @@ const timeline = [
   { year: '—', title: '产能扩大', text: '声测管月产能达约 200 万米，钢筋连接套筒月产能达约 100 万件。' },
   { year: '2026', title: '完成首次海外出口', text: `6 个 20 英尺货柜、规格 ${exportMilestone.sizes} 的七线预应力钢绞线发往埃塞俄比亚。` },
 ];
+
+const factoryPhotos = [
+  { src: '/images/about/warehouse-tubes.jpg', alt: '骏余成品管材仓库', label: '成品仓储', class: 'sm:col-span-2 lg:col-span-2 lg:row-span-2' },
+  { src: '/images/about/production-line.jpg', alt: '骏余管材生产线', label: '管材生产线', class: '' },
+  { src: '/images/about/loading-container.jpg', alt: '骏余产品装车发运', label: '装柜发运', class: '' },
+  { src: '/images/about/factory-gate.jpg', alt: '骏余工厂大门', label: '佛山生产基地', class: '' },
+  { src: '/images/about/thread-machines.jpg', alt: '骏余产品样品展厅', label: '产品样品展厅', class: '' },
+  { src: '/images/about/hero-pipes.jpg', alt: '成品螺纹钢管', label: '成品螺纹管材', class: 'sm:col-span-2' },
+];
 ---
 
 <BaseLayout
@@ -22,15 +31,7 @@ const timeline = [
   title="关于我们"
   description={`${company.nameZh}——位于中国佛山、自 ${company.founded} 年起专业生产声测管与钢筋连接套筒的厂家。`}
 >
-  <Section size="md" tone="light">
-    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">关于我们</p>
-    <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900">{company.nameZh}</h1>
-    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
-      国内规模较大的声测管生产厂家之一，集研发、生产、销售于一体——为全国基础设施与
-      土木工程项目供货，并日益走向出口。
-    </p>
-    <p class="mt-2 text-sm text-slate-500">{company.name}</p>
-  </Section>
+  <section class="industrial-grid relative overflow-hidden bg-slate-950"><img src="/images/about/factory-gate.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-30" /><div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-brand-900/40"></div><div class="relative mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8"><p class="text-xs font-bold tracking-[0.22em] text-brand-400 uppercase">关于骏余</p><h1 class="display-heading mt-4 max-w-4xl text-5xl font-bold text-white sm:text-6xl">把制造实力，注入每一项基础工程。</h1><p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">国内规模较大的声测管生产厂家之一，集研发、生产、销售于一体——为全国基础设施与土木工程项目供货，并日益走向出口。</p><p class="mt-3 text-sm text-slate-500">{company.nameZh} · {company.name}</p></div></section>
 
   <!-- Profile + equipment -->
   <Section size="md">
@@ -71,23 +72,9 @@ const timeline = [
       </div>
     </div>
 
-    <!-- Factory photos -->
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        [
-          { src: '/images/about/factory-gate.jpg', alt: '骏余工厂大门', label: '工厂大门' },
-          { src: '/images/about/production-line.jpg', alt: '制管生产线', label: '生产线' },
-          { src: '/images/about/thread-machines.jpg', alt: '滚丝设备', label: '螺纹加工车间' },
-          { src: '/images/about/warehouse-tubes.jpg', alt: '成品仓库', label: '成品仓库' },
-        ].map((ph) => (
-          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
-            <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
-            <figcaption class="px-3 py-2 text-xs font-medium text-slate-500">{ph.label}</figcaption>
-          </figure>
-        ))
-      }
-    </div>
   </Section>
+
+  <Section size="lg" tone="dark" class="industrial-grid"><div class="max-w-3xl"><p class="text-xs font-bold tracking-[0.2em] text-brand-400 uppercase">真实工厂，而非图库素材</p><h2 class="display-heading mt-3 text-4xl font-bold text-white sm:text-5xl">近距离了解我们的生产现场</h2><p class="mt-4 text-lg leading-relaxed text-slate-400">图片全部来自骏余最新公司画册，真实呈现产品背后的工厂与物流能力。</p></div><div class="mt-10 grid auto-rows-[220px] gap-4 sm:grid-cols-2 lg:grid-cols-4">{factoryPhotos.map((ph) => <figure class={`image-sheen group overflow-hidden rounded-3xl ${ph.class}`}><img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /><figcaption class="absolute inset-x-4 bottom-4 rounded-full bg-slate-950/75 px-4 py-2 text-xs font-semibold text-white backdrop-blur">{ph.label}</figcaption></figure>)}</div></Section>
 
   <!-- Stats band -->
   <Section size="md" tone="brand">

@@ -14,18 +14,26 @@ const timeline = [
   { year: '—', title: 'Capacity scaled up', text: 'Reached ~2,000,000 m/month of sonic logging tubes and ~1,000,000 pcs/month of rebar couplers.' },
   { year: '2026', title: 'First overseas export completed', text: `${exportMilestone.shipment} of ${exportMilestone.sizes} ${exportMilestone.product} delivered to ${exportMilestone.destination}.` },
 ];
+
+const factoryPhotos = [
+  { src: '/images/about/warehouse-tubes.jpg', alt: 'Finished tubes in Junyu warehouse', label: 'Finished-goods warehouse', class: 'sm:col-span-2 lg:col-span-2 lg:row-span-2' },
+  { src: '/images/about/production-line.jpg', alt: 'Junyu tube production line', label: 'Tube production line', class: '' },
+  { src: '/images/about/loading-container.jpg', alt: 'Junyu products loaded for transport', label: 'Container loading', class: '' },
+  { src: '/images/about/factory-gate.jpg', alt: 'Junyu factory entrance', label: 'Foshan manufacturing base', class: '' },
+  { src: '/images/about/thread-machines.jpg', alt: 'Junyu product sample showroom', label: 'Product showroom', class: '' },
+  { src: '/images/about/hero-pipes.jpg', alt: 'Finished threaded steel tubes', label: 'Finished threaded tubes', class: 'sm:col-span-2' },
+];
 ---
 
 <BaseLayout
   title="About"
   description={`${company.name} — a Foshan-based manufacturer of sonic logging tubes and rebar couplers since ${company.founded}.`}
 >
-  <Section size="md" tone="light">
-    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">About us</p>
-    <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900">{company.name}</h1>
-    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">{company.positioning}</p>
-    <p class="mt-2 text-sm text-slate-500">{company.nameZh}</p>
-  </Section>
+  <section class="industrial-grid relative overflow-hidden bg-slate-950">
+    <img src="/images/about/factory-gate.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-30" />
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-brand-900/40"></div>
+    <div class="relative mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8"><p class="text-xs font-bold tracking-[0.22em] text-brand-400 uppercase">About Junyu</p><h1 class="display-heading mt-4 max-w-4xl text-5xl font-bold text-white sm:text-6xl">Manufacturing confidence into every foundation.</h1><p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{company.positioning}</p><p class="mt-3 text-sm text-slate-500">{company.name} · {company.nameZh}</p></div>
+  </section>
 
   <!-- Profile + equipment -->
   <Section size="md">
@@ -69,21 +77,12 @@ const timeline = [
       </div>
     </div>
 
-    <!-- Factory photos -->
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        [
-          { src: '/images/about/factory-gate.jpg', alt: 'Junyu factory entrance', label: 'Factory entrance' },
-          { src: '/images/about/production-line.jpg', alt: 'Tube production line', label: 'Production line' },
-          { src: '/images/about/thread-machines.jpg', alt: 'Thread-rolling machines', label: 'Threading workshop' },
-          { src: '/images/about/warehouse-tubes.jpg', alt: 'Finished tubes in warehouse', label: 'Finished-goods warehouse' },
-        ].map((ph) => (
-          <figure class="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
-            <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
-            <figcaption class="px-3 py-2 text-xs font-medium text-slate-500">{ph.label}</figcaption>
-          </figure>
-        ))
-      }
+  </Section>
+
+  <Section size="lg" tone="dark" class="industrial-grid">
+    <div class="max-w-3xl"><p class="text-xs font-bold tracking-[0.2em] text-brand-400 uppercase">Factory, not stock photography</p><h2 class="display-heading mt-3 text-4xl font-bold text-white sm:text-5xl">A closer look at how we work</h2><p class="mt-4 text-lg leading-relaxed text-slate-400">Factory and logistics photography from Junyu's current company profile, showing the real operation behind our products.</p></div>
+    <div class="mt-10 grid auto-rows-[220px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {factoryPhotos.map((ph) => <figure class={`image-sheen group overflow-hidden rounded-3xl ${ph.class}`}><img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /><figcaption class="absolute inset-x-4 bottom-4 rounded-full bg-slate-950/75 px-4 py-2 text-xs font-semibold text-white backdrop-blur">{ph.label}</figcaption></figure>)}
     </div>
   </Section>
 

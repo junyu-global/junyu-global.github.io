@@ -25,7 +25,7 @@
   --color-accent-dark: #c01730;
 
   /* Fonts */
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-sans: "Inter", "Avenir Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -37,6 +37,60 @@ html {
 body {
   @apply bg-white text-slate-800 antialiased;
   font-family: var(--font-sans);
+}
+
+::selection {
+  @apply bg-brand-200 text-brand-900;
+}
+
+/* A restrained industrial texture: depth without competing with real product photography. */
+.industrial-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.display-heading {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.image-sheen {
+  position: relative;
+}
+
+.image-sheen::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 55%, rgba(255, 255, 255, 0.18));
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.image-sheen:hover::after {
+  opacity: 1;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-rise {
+  animation: rise-in 700ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hero-rise-delay {
+  animation: rise-in 700ms 120ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-rise,
+  .hero-rise-delay { animation: none; }
 }
 
 /* Consistent focus ring for accessibility */

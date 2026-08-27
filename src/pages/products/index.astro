@@ -23,10 +23,10 @@ const orderedProducts = grouped.flatMap((group) => group.items);
   title="Products"
   description="Eight core Junyu product lines: sonic logging tubes, rebar couplers, pile tips, grouting and filter pipes, corrugated pipes, prestressed steel strand and perforated steel pipes."
 >
-  <Section size="md" tone="light">
-    <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">Product catalog</p>
-    <h1 class="mt-2 text-4xl font-bold text-slate-900">Foundation & infrastructure materials</h1>
-    <p class="mt-4 max-w-2xl text-lg text-slate-600">
+  <Section size="lg" tone="dark" class="industrial-grid">
+    <p class="text-xs font-bold tracking-[0.22em] text-brand-400 uppercase">Product catalog</p>
+    <h1 class="display-heading mt-4 max-w-4xl text-5xl font-bold text-white sm:text-6xl">Materials engineered for the work below.</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
       Eight representative product lines from Junyu's current company profile — with customization
       and export support available for project requirements.
     </p>
@@ -35,7 +35,7 @@ const orderedProducts = grouped.flatMap((group) => group.items);
         grouped.map((group) => (
           <a
             href={`/products/${group.category}`}
-            class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-500 hover:text-brand-600"
+            class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 backdrop-blur hover:border-brand-400 hover:text-brand-300"
           >
             {group.label}
           </a>
@@ -45,7 +45,7 @@ const orderedProducts = grouped.flatMap((group) => group.items);
   </Section>
 
   <Section size="md">
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {orderedProducts.map((product) => (
         <ProductCard product={product} />
       ))}
