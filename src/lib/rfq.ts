@@ -11,6 +11,7 @@ export interface RFQData {
   company: string;
   country: string;
   email: string;
+  mobile: string;
   /** Product slug or free text describing the product of interest. */
   product: string;
   message: string;
@@ -28,12 +29,17 @@ const RFQ_ENDPOINT = 'https://formsubmit.co/ajax/junyupipe@gmail.com';
 
 type RFQLang = 'en' | 'zh';
 
-const MESSAGES: Record<RFQLang, Record<'name' | 'company' | 'email' | 'emailInvalid' | 'message', string>> = {
+const MESSAGES: Record<
+  RFQLang,
+  Record<'name' | 'company' | 'email' | 'emailInvalid' | 'mobile' | 'mobileInvalid' | 'message', string>
+> = {
   en: {
     name: 'Please enter your name.',
     company: 'Please enter your company.',
     email: 'Please enter your email.',
     emailInvalid: 'Please enter a valid email address.',
+    mobile: 'Please enter your WhatsApp number.',
+    mobileInvalid: 'Please enter a valid WhatsApp number with the country code.',
     message: 'Please tell us what you need.',
   },
   zh: {
@@ -41,6 +47,8 @@ const MESSAGES: Record<RFQLang, Record<'name' | 'company' | 'email' | 'emailInva
     company: '请填写您的公司名称。',
     email: '请填写您的邮箱。',
     emailInvalid: '请填写有效的邮箱地址。',
+    mobile: '请填写您的 WhatsApp 手机号码。',
+    mobileInvalid: '请填写包含国际区号的有效 WhatsApp 手机号码。',
     message: '请告诉我们您的需求。',
   },
 };
@@ -58,6 +66,12 @@ export function validateRFQ(
     errors.email = m.email;
   } else if (!EMAIL_RE.test(data.email.trim())) {
     errors.email = m.emailInvalid;
+  }
+  if (!data.mobile?.trim()) {
+    errors.mobile = m.mobile;
+  } else {
+    const digitCount = data.mobile.replace(/\D/g, '').length;
+    if (digitCount < 7 || digitCount > 15) errors.mobile = m.mobileInvalid;
   }
   if (!data.message?.trim()) errors.message = m.message;
   return errors;

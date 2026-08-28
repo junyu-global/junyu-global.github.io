@@ -60,17 +60,35 @@ const errorClass = 'mt-1 text-sm text-accent';
     </div>
 
     <div>
-      <label for="rfq-country" class="block text-sm font-medium text-slate-700">{t('form.country')}</label>
-      <input id="rfq-country" name="country" type="text" autocomplete="country-name" class={fieldClass} />
-      <p id="err-country" class={errorClass} hidden></p>
-    </div>
-
-    <div>
       <label for="rfq-email" class="block text-sm font-medium text-slate-700">
         {t('form.email')} <span class="text-accent">*</span>
       </label>
       <input id="rfq-email" name="email" type="email" autocomplete="email" required class={fieldClass} />
       <p id="err-email" class={errorClass} hidden></p>
+    </div>
+
+    <div>
+      <label for="rfq-mobile" class="block text-sm font-medium text-slate-700">
+        {t('form.mobile')} <span class="text-accent">*</span>
+      </label>
+      <input
+        id="rfq-mobile"
+        name="mobile"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="+1 202 555 0123"
+        required
+        class={fieldClass}
+      />
+      <p class="mt-1.5 text-xs text-slate-500">{t('form.mobileHint')}</p>
+      <p id="err-mobile" class={errorClass} hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="rfq-country" class="block text-sm font-medium text-slate-700">{t('form.country')}</label>
+      <input id="rfq-country" name="country" type="text" autocomplete="country-name" class={fieldClass} />
+      <p id="err-country" class={errorClass} hidden></p>
     </div>
   </div>
 
@@ -115,7 +133,7 @@ const errorClass = 'mt-1 text-sm text-accent';
   const form = document.getElementById('rfq-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('rfq-status') as HTMLDivElement | null;
   const submitBtn = document.getElementById('rfq-submit') as HTMLButtonElement | null;
-  const FIELDS: (keyof RFQData)[] = ['name', 'company', 'country', 'email', 'product', 'message'];
+  const FIELDS: (keyof RFQData)[] = ['name', 'company', 'email', 'mobile', 'country', 'product', 'message'];
 
   // Localized strings + locale come from data-* attributes set on the form.
   const ds = form?.dataset ?? {};
