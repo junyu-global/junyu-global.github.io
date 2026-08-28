@@ -27,6 +27,12 @@ const errorClass = 'mt-1 text-sm text-accent';
   data-label-submit={t('form.submit')}
   data-label-sending={t('form.sending')}
 >
+  <!-- Honeypot: hidden from people, commonly filled by spam bots. -->
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label for="rfq-honey">Leave this field empty</label>
+    <input id="rfq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
   <!-- Status banner (success / error) -->
   <div
     id="rfq-status"
@@ -176,7 +182,7 @@ const errorClass = 'mt-1 text-sm text-accent';
     statusEl?.classList.add('hidden');
 
     try {
-      const result = await submitRFQ(data);
+      const result = await submitRFQ(data, window.location.href);
       if (result.ok) {
         setStatus('success', ds.msgSuccess ?? 'Thank you — your request has been received.');
         form.reset();

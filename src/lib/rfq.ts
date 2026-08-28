@@ -1,13 +1,9 @@
 /**
  * RFQ submission — the SINGLE integration seam.
  *
- * Phase 1 (current): no backend. `submitRFQ` validates, logs, simulates network
- * latency and resolves successfully so the full UX (loading → success/error) can be
- * exercised locally.
- *
- * Phase 2 (deploy): wire a real transport HERE ONLY. The form UI calls `submitRFQ`
- * and never contains transport logic, so swapping in Formspree / Cloudflare Forms /
- * an email API requires changing just this function — not the markup or validation.
+ * GitHub Pages is static, so submissions are delivered through FormSubmit's AJAX
+ * endpoint to the export mailbox. Keep the transport isolated here so it can be
+ * replaced later without changing the form UI or validation.
  */
 
 export interface RFQData {
@@ -18,6 +14,8 @@ export interface RFQData {
   /** Product slug or free text describing the product of interest. */
   product: string;
   message: string;
+  /** Honeypot populated only by bots; FormSubmit silently discards it. */
+  _honey?: string;
 }
 
 export interface RFQResult {
@@ -26,6 +24,7 @@ export interface RFQResult {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RFQ_ENDPOINT = 'https://formsubmit.co/ajax/junyupipe@gmail.com';
 
 type RFQLang = 'en' | 'zh';
 
@@ -64,22 +63,41 @@ export function validateRFQ(
   return errors;
 }
 
-export async function submitRFQ(data: RFQData): Promise<RFQResult> {
+export async function submitRFQ(data: RFQData, sourceUrl?: string): Promise<RFQResult> {
   // Guard: never submit invalid data even if the UI is bypassed.
   const errors = validateRFQ(data);
   if (Object.keys(errors).length > 0) {
     return { ok: false, error: 'Please complete the required fields.' };
   }
 
-  // TODO Phase 2: replace this stub with the real transport, e.g.
-  //   const res = await fetch(FORMSPREE_ENDPOINT, {
-  //     method: 'POST',
-  //     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-  //     body: JSON.stringify(data),
-  //   });
-  //   return { ok: res.ok, error: res.ok ? undefined : 'Submission failed. Please email us directly.' };
-  // (Cloudflare Pages / Netlify Forms are alternatives.) Do NOT change the form UI.
-  console.info('[RFQ stub] would submit:', data);
-  await new Promise((resolve) => setTimeout(resolve, 600)); // simulate latency
-  return { ok: true };
+  const response = await fetch(RFQ_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      ...data,
+      _subject: `New website RFQ — ${data.company.trim()}`,
+      _replyto: data.email.trim(),
+      _template: 'table',
+      _captcha: 'false',
+      _url: sourceUrl,
+    }),
+  });
+
+  let payload: { success?: boolean | string; message?: string } = {};
+  try {
+    payload = await response.json();
+  } catch {
+    // The HTTP status still gives us a reliable failure signal.
+  }
+
+  const accepted = payload.success === true || payload.success === 'true';
+  if (response.ok && accepted) return { ok: true };
+
+  return {
+    ok: false,
+    error: payload.message || 'Submission failed. Please email us directly at junyupipe@gmail.com.',
+  };
 }
